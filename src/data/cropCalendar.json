@@ -1,0 +1,1142 @@
+[
+  {
+    "crop": "cotton",
+    "totalDurationDays": 160,
+    "stages": [
+      {
+        "id": "germination",
+        "name": {
+          "en": "Germination & Emergence",
+          "hi": "अंकुरण एवं उगाव",
+          "mr": "उगवण व अंकुरण"
+        },
+        "startDayAfterSowing": 0,
+        "endDayAfterSowing": 15,
+        "irrigationSensitivity": "high",
+        "tasks": {
+          "en": [
+            "Check uniform field emergence and fill gaps within 7–10 days if soil moisture allows.",
+            "Drain standing rainwater from furrows to prevent seedling damping-off.",
+            "Inspect young cotyledons for early aphids or jassids."
+          ],
+          "hi": [
+            "खेत में समान उगाव देखें और नमी होने पर 7–10 दिन में खाली जगह पर फिर बुवाई करें।",
+            "पौध गलन से बचाने के लिए कुंडों से अतिरिक्त बारिश का पानी निकालें।",
+            "छोटे पौधों पर शुरुआती माहू या तेला जैसे रस चूसक कीटों की जांच करें।"
+          ],
+          "mr": [
+            "शेतात एकसमान उगवण तपासा आणि ओलावा असल्यास 7–10 दिवसांत नांग्या भरा.",
+            "रोपकुज टाळण्यासाठी सऱ्यांमधून जादा पावसाचे पाणी काढून द्या.",
+            "कोवळ्या पानांवर मावा किंवा तुडतुडे यांसारख्या रस शोषक किडींची पाहणी करा."
+          ]
+        }
+      },
+      {
+        "id": "vegetative",
+        "name": {
+          "en": "Vegetative Growth & Branching",
+          "hi": "वानस्पतिक वृद्धि एवं शाखा विस्तार",
+          "mr": "शाखीय वाढ व फांद्या फुटणे"
+        },
+        "startDayAfterSowing": 16,
+        "endDayAfterSowing": 45,
+        "irrigationSensitivity": "medium",
+        "tasks": {
+          "en": [
+            "Complete timely inter-cultivation and shallow hand weeding to reduce weed competition.",
+            "Open ridges and furrows to conserve rainwater if dry spells occur.",
+            "Install yellow sticky traps to monitor whitefly and jassid activity."
+          ],
+          "hi": [
+            "खरपतवार नियंत्रण के लिए समय पर निराई-गुड़ाई पूरी करें।",
+            "बारिश में अंतराल आने पर वर्षा जल संरक्षण के लिए कुंड-मेड़ बनाएं।",
+            "सफेद मक्खी और तेला की निगरानी के लिए पीले चिपचिपे जाल लगाएं।"
+          ],
+          "mr": [
+            "तण स्पर्धा कमी करण्यासाठी वेळेत कोळपणी व हलकी खुरपणी पूर्ण करा.",
+            "पावसाचा खंड पडल्यास पावसाचे पाणी मुरवण्यासाठी सरी-वरंबे मोकळे करा.",
+            "पांढरी माशी व तुडतुड्यांच्या निरीक्षणासाठी शेतात पिवळे चिकट सापळे लावा."
+          ]
+        }
+      },
+      {
+        "id": "squaring",
+        "name": {
+          "en": "Square Formation",
+          "hi": "कली (स्क्वेयर) बनना",
+          "mr": "पात्या लागणे"
+        },
+        "startDayAfterSowing": 46,
+        "endDayAfterSowing": 75,
+        "irrigationSensitivity": "high",
+        "tasks": {
+          "en": [
+            "Avoid moisture stress at square initiation; irrigate only if root soil is dry and no rain is forecast.",
+            "Place 2–3 pheromone traps per acre to track pink bollworm moth activity.",
+            "Check squares for shedding or early spotted bollworm damage."
+          ],
+          "hi": [
+            "कली बनते समय नमी की कमी न होने दें; जड़ मिट्टी सूखी हो और बारिश न हो तभी सिंचाई करें।",
+            "गुलाबी सुंडी की निगरानी के लिए प्रति एकड़ 2–3 फेरोमोन ट्रैप लगाएं।",
+            "कलियों के झड़ने या सुंडी के नुकसान की नियमित जांच करें।"
+          ],
+          "mr": [
+            "पात्या लागताना ओलाव्याची कमतरता भासू देऊ नका; मुळाजवळ जमीन कोरडी व पावसाचा अंदाज नसल्यासच पाणी द्या.",
+            "गुलाबी बोंडअळीच्या पतंगांची चाहूल घेण्यासाठी एकरी 2–3 कामगंध सापळे लावा.",
+            "पात्या गळणे किंवा अळीच्या प्रादुर्भावाची नियमित तपासणी करा."
+          ]
+        }
+      },
+      {
+        "id": "flowering",
+        "name": {
+          "en": "Flowering & Boll Setting",
+          "hi": "फूल आना एवं टिंडे बनना",
+          "mr": "फुलोरा व बोंडे धरणे"
+        },
+        "startDayAfterSowing": 76,
+        "endDayAfterSowing": 110,
+        "irrigationSensitivity": "high",
+        "tasks": {
+          "en": [
+            "Inspect rosette flowers for pink bollworm larvae and safely destroy infested flowers.",
+            "Keep root-zone moisture steady; ensure excess water drains quickly during heavy showers.",
+            "Confirm any pest or nutrient spray decision with your local KVK or agriculture officer."
+          ],
+          "hi": [
+            "मुड़े हुए (रोसेट) फूलों में गुलाबी सुंडी की जांच करें और प्रभावित फूलों को सुरक्षित नष्ट करें।",
+            "जड़ क्षेत्र में संतुलित नमी रखें; भारी बारिश होने पर तुरंत जल निकासी करें।",
+            "किसी भी छिड़काव से पहले स्थानीय कृषि विज्ञान केंद्र या कृषि अधिकारी से पुष्टि करें।"
+          ],
+          "mr": [
+            "डोमकळी (रोझेट फुले) तपासून गुलाबी बोंडअळीची खात्री करा व किडलेली फुले सुरक्षित नष्ट करा.",
+            "मुळांच्या कक्षेत समतोल ओलावा राखा; जोरदार पावसात पाणी साचणार नाही याची काळजी घ्या.",
+            "कोणत्याही फवारणीपूर्वी जवळच्या कृषी विज्ञान केंद्राशी किंवा कृषी अधिकाऱ्यांशी खात्री करा."
+          ]
+        }
+      },
+      {
+        "id": "boll_development",
+        "name": {
+          "en": "Boll Development",
+          "hi": "टिंडों का विकास",
+          "mr": "बोंडांची वाढ"
+        },
+        "startDayAfterSowing": 111,
+        "endDayAfterSowing": 140,
+        "irrigationSensitivity": "medium",
+        "tasks": {
+          "en": [
+            "Provide light protective irrigation only when root moisture drops significantly.",
+            "Monitor lower bolls for boll rot during prolonged humid or cloudy periods.",
+            "Keep field bunds weed-free and check weather before field operations."
+          ],
+          "hi": [
+            "जड़ क्षेत्र की नमी बहुत कम होने पर ही हल्की जीवनरक्षक सिंचाई करें।",
+            "लंबे समय तक बादल और नमी रहने पर निचले टिंडों में सड़न की जांच करें।",
+            "मेड़ों को खरपतवार से साफ रखें और खेत के काम से पहले मौसम का अनुमान देखें।"
+          ],
+          "mr": [
+            "मुळांजवळचा ओलावा खूप कमी झाल्यासच हलके संरक्षित पाणी द्या.",
+            "सलग ढगाळ व दमट हवामानात खालच्या बोंडांवर सड लागते का ते पहा.",
+            "बांध तणमुक्त ठेवा आणि शेतातील कामांपूर्वी हवामानाचा अंदाज पहा."
+          ]
+        }
+      },
+      {
+        "id": "boll_opening_harvest",
+        "name": {
+          "en": "Boll Bursting & Picking",
+          "hi": "टिंडे खिलना एवं चुनाई",
+          "mr": "बोंडे फुटणे व वेचणी"
+        },
+        "startDayAfterSowing": 141,
+        "endDayAfterSowing": 160,
+        "irrigationSensitivity": "low",
+        "tasks": {
+          "en": [
+            "Stop irrigation to allow clean, uniform boll opening.",
+            "Pick dry, fully opened bolls after morning dew evaporates and store cleanly by grade.",
+            "Check the 3-day rain forecast before each picking and drying cycle."
+          ],
+          "hi": [
+            "टिंडों के साफ और एक साथ खिलने के लिए सिंचाई बंद कर दें।",
+            "सुबह ओस सूखने के बाद पूरी तरह खिले सूखे कपास की चुनाई करें और साफ रखें।",
+            "हर चुनाई और सुखाने से पहले 3 दिन का बारिश पूर्वानुमान जरूर देखें।"
+          ],
+          "mr": [
+            "बोंडे स्वच्छ व एकसमान फुटण्यासाठी पाणी देणे बंद करा.",
+            "सकाळचे दव उडाल्यानंतर पूर्ण फुटलेला कोरडा कापूस वेचा व प्रतवारीनुसार स्वच्छ साठवा.",
+            "प्रत्येक वेचणी व वाळवणीपूर्वी पुढील 3 दिवसांचा पावसाचा अंदाज तपासा."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "crop": "soybean",
+    "totalDurationDays": 100,
+    "stages": [
+      {
+        "id": "germination",
+        "name": {
+          "en": "Germination & Seedling",
+          "hi": "अंकुरण एवं पौध अवस्था",
+          "mr": "उगवण व रोप अवस्था"
+        },
+        "startDayAfterSowing": 0,
+        "endDayAfterSowing": 12,
+        "irrigationSensitivity": "high",
+        "tasks": {
+          "en": [
+            "Check emergence uniformity across rows and drain excess rainwater from low spots.",
+            "Break light surface crust gently if emergence slows after light rain.",
+            "Watch young stems for early stem fly wilting."
+          ],
+          "hi": [
+            "कतारों में उगाव देखें और निचले हिस्सों से अतिरिक्त बारिश का पानी निकालें।",
+            "हल्की बारिश के बाद ऊपरी पपड़ी जमने पर उसे हल्के से तोड़ें।",
+            "छोटे पौधों में तना मक्खी के कारण मुरझाने के लक्षण देखें।"
+          ],
+          "mr": [
+            "ओळींमधील एकसमान उगवण तपासा व सखल भागातून जादा पावसाचे पाणी बाहेर काढा.",
+            "हलक्या पावसानंतर वरचा थर कडक झाल्यास उगवणीसाठी हलके मोकळे करा.",
+            "कोवळ्या रोपांमध्ये खोडमाशीमुळे कोमेजण्याची लक्षणे पहा."
+          ]
+        }
+      },
+      {
+        "id": "vegetative",
+        "name": {
+          "en": "Vegetative Growth",
+          "hi": "वानस्पतिक वृद्धि",
+          "mr": "शाखीय वाढ"
+        },
+        "startDayAfterSowing": 13,
+        "endDayAfterSowing": 35,
+        "irrigationSensitivity": "medium",
+        "tasks": {
+          "en": [
+            "Complete inter-cultivation (hoeing) and hand weeding around 20–30 days after sowing.",
+            "Scout leaves and stems for girdle beetle rings or defoliator larvae.",
+            "Open conservation furrows between rows if a prolonged dry spell starts."
+          ],
+          "hi": [
+            "बुवाई के 20–30 दिन के बीच डोरा/कोड़नी और हाथ से निराई पूरी करें।",
+            "पत्तियों और तनों पर चक्रभृंग (गर्डल बीटल) या पत्तियां खाने वाली इल्ली की जांच करें।",
+            "लंबा सूखा पड़ने लगे तो नमी बचाने के लिए कतारों के बीच नाली बनाएं।"
+          ],
+          "mr": [
+            "पेरणीपासून 20–30 दिवसांच्या दरम्यान कोळपणी व खुरपणी पूर्ण करा.",
+            "पाने व खोडावर चक्रीभुंग्याचे काप किंवा पाने खाणाऱ्या अळीची पाहणी करा.",
+            "पावसाचा मोठा खंड पडल्यास ओलावा टिकवण्यासाठी सऱ्या पाडून घ्या."
+          ]
+        }
+      },
+      {
+        "id": "flowering",
+        "name": {
+          "en": "Flowering",
+          "hi": "फूल आना",
+          "mr": "फुलोरा अवस्था"
+        },
+        "startDayAfterSowing": 36,
+        "endDayAfterSowing": 55,
+        "irrigationSensitivity": "high",
+        "tasks": {
+          "en": [
+            "Protect flowering plants from moisture stress; irrigate lightly only if soil is dry and no rain is expected.",
+            "Install 10 bird perches per acre to encourage natural caterpillar control.",
+            "Inspect for yellow mosaic leaves and consult local KVK before spraying."
+          ],
+          "hi": [
+            "फूल आते समय नमी की कमी न होने दें; मिट्टी सूखी हो और बारिश न हो तभी हल्की सिंचाई करें।",
+            "इल्लियों के प्राकृतिक नियंत्रण के लिए प्रति एकड़ 10 पक्षी बैठने के खूंटे लगाएं।",
+            "पीला मोज़ेक दिखे तो किसी भी छिड़काव से पहले स्थानीय कृषि विज्ञान केंद्र से सलाह लें।"
+          ],
+          "mr": [
+            "फुलोऱ्यात पाण्याचा ताण पडू देऊ नका; जमीन कोरडी व पावसाची शक्यता नसल्यासच हलके पाणी द्या.",
+            "अळ्यांच्या नैसर्गिक नियंत्रणासाठी एकरी 10 पक्षी थांबे उभारा.",
+            "पिवळा मोझॅक दिसल्यास फवारणीपूर्वी जवळच्या कृषी विज्ञान केंद्राचा सल्ला घ्या."
+          ]
+        }
+      },
+      {
+        "id": "pod_development",
+        "name": {
+          "en": "Pod Initiation & Seed Filling",
+          "hi": "फली बनना एवं दाना भरना",
+          "mr": "शेंगा धरणे व दाणे पोसणे"
+        },
+        "startDayAfterSowing": 56,
+        "endDayAfterSowing": 80,
+        "irrigationSensitivity": "high",
+        "tasks": {
+          "en": [
+            "Scout pods in early morning hours for green semilooper or pod borer larvae.",
+            "Keep root-zone moisture moderate during seed filling while avoiding waterlogging.",
+            "Check lower leaves for rust pustules after humid spells."
+          ],
+          "hi": [
+            "सुबह के समय फलियों पर हरी इल्ली या फली छेदक की जांच करें।",
+            "दाना भरते समय जड़ों में मध्यम नमी बनाए रखें और पानी न रुकने दें।",
+            "नमी भरे मौसम के बाद निचली पत्तियों पर रतुआ (रस्ट) के धब्बे देखें।"
+          ],
+          "mr": [
+            "सकाळच्या वेळेत शेंगांवर हिरवी उंट अळी किंवा शेंगा पोखरणाऱ्या अळीची पाहणी करा.",
+            "दाणे भरताना मुळांजवळ समतोल ओलावा राखा व पाणी साचू देऊ नका.",
+            "दमट हवामानानंतर खालच्या पानांवर तांबेरा रोगाचे ठिपके तपासा."
+          ]
+        }
+      },
+      {
+        "id": "maturity_harvest",
+        "name": {
+          "en": "Pod Maturity & Harvest",
+          "hi": "फली पकना एवं कटाई",
+          "mr": "शेंगा पक्व होणे व काढणी"
+        },
+        "startDayAfterSowing": 81,
+        "endDayAfterSowing": 100,
+        "irrigationSensitivity": "low",
+        "tasks": {
+          "en": [
+            "Harvest timely when 85–90% of pods turn yellow-brown to prevent field shattering.",
+            "Review the 5-day rain forecast before cutting and threshing; keep tarpaulins ready.",
+            "Dry threshed soybean seed properly before bagging and storage."
+          ],
+          "hi": [
+            "फली झड़ने से बचाने के लिए 85–90% फलियां पीली-भूरी होने पर समय पर कटाई करें।",
+            "कटाई और गहाई से पहले 5 दिन का मौसम अनुमान देखें और तिरपाल तैयार रखें।",
+            "बोरी में भरने से पहले सोयाबीन के दानों को अच्छी तरह सुखा लें।"
+          ],
+          "mr": [
+            "शेंगा फुटून नुकसान टाळण्यासाठी 85–90% शेंगा पिवळसर-तपकिरी होताच वेळेवर काढणी करा.",
+            "काढणी व मळणीपूर्वी 5 दिवसांचा पावसाचा अंदाज पहा आणि ताडपत्री तयार ठेवा.",
+            "साठवणुकीपूर्वी सोयाबीनचे दाणे चांगले वाळवून घ्या."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "crop": "wheat",
+    "totalDurationDays": 120,
+    "stages": [
+      {
+        "id": "germination",
+        "name": {
+          "en": "Germination & Emergence",
+          "hi": "अंकुरण एवं उगाव",
+          "mr": "उगवण व प्रारंभिक वाढ"
+        },
+        "startDayAfterSowing": 0,
+        "endDayAfterSowing": 18,
+        "irrigationSensitivity": "medium",
+        "tasks": {
+          "en": [
+            "Check uniform germination across beds within 10–12 days after sowing.",
+            "Keep field bunds weed-free and check light soils for termite patches."
+          ],
+          "hi": [
+            "बुवाई के 10–12 दिनों में क्यारियों में समान उगाव की जांच करें।",
+            "मेड़ों को खरपतवार मुक्त रखें और हल्की मिट्टी में दीमक के निशान देखें।"
+          ],
+          "mr": [
+            "पेरणीपासून 10–12 दिवसांत सऱ्या-वाफ्यांमध्ये एकसमान उगवण तपासा.",
+            "बांध तणमुक्त ठेवा आणि हलक्या जमिनीत वाळवीची लक्षणे आहेत का ते पहा."
+          ]
+        }
+      },
+      {
+        "id": "crown_root_initiation",
+        "name": {
+          "en": "Crown Root Initiation (CRI)",
+          "hi": "शिखर जड़ (सीआरआई) अवस्था",
+          "mr": "मुकुटमुळे फुटणे (CRI)"
+        },
+        "startDayAfterSowing": 19,
+        "endDayAfterSowing": 35,
+        "irrigationSensitivity": "high",
+        "tasks": {
+          "en": [
+            "Crown Root Initiation around 21 days is the most critical irrigation window if soil is dry.",
+            "Do shallow hand weeding after irrigation once soil reaches workable condition.",
+            "Inspect young tillers for aphid colonies or yellowing."
+          ],
+          "hi": [
+            "मिट्टी सूखी होने पर बुवाई के लगभग 21 दिन बाद (सीआरआई अवस्था) पहली सिंचाई सबसे महत्वपूर्ण है।",
+            "सिंचाई के बाद मिट्टी ओट आने पर हल्की निराई करें।",
+            "नए कल्लों में माहू या पीलेपन की जांच करें।"
+          ],
+          "mr": [
+            "जमीन कोरडी असल्यास पेरणीपासून सुमारे 21 दिवसांनी (मुकुटमुळे फुटताना) पहिले पाणी अत्यंत महत्त्वाचे असते.",
+            "पाणी दिल्यानंतर वाफसा येताच हलकी खुरपणी करा.",
+            "नवीन फुटव्यांवर मावा किंवा पिवळेपणा दिसतो का ते पहा."
+          ]
+        }
+      },
+      {
+        "id": "tillering_jointing",
+        "name": {
+          "en": "Tillering & Jointing",
+          "hi": "कल्ले निकलना एवं गांठ बनना",
+          "mr": "फुटवे येणे व कांडे धरणे"
+        },
+        "startDayAfterSowing": 36,
+        "endDayAfterSowing": 65,
+        "irrigationSensitivity": "medium",
+        "tasks": {
+          "en": [
+            "Give light irrigation at late tillering/jointing only when root-zone wetness drops.",
+            "Manually pull out wild oats and broadleaf weeds before they set seed.",
+            "Check leaves for early brown or black rust spots."
+          ],
+          "hi": [
+            "कल्ले निकलते और गांठ बनते समय जड़ क्षेत्र सूखने पर ही हल्की सिंचाई दें।",
+            "बीज बनने से पहले जंगली जई और चौड़ी पत्ती वाले खरपतवार हाथ से निकाल दें।",
+            "पत्तियों पर भूरे या काले रतुआ रोग के शुरुआती धब्बे देखें।"
+          ],
+          "mr": [
+            "फुटवे व कांडे धरताना मुळांजवळील ओलावा कमी झाल्यावरच हलके पाणी द्या.",
+            "बिया धरण्यापूर्वीच रुंद पानांचे व इतर तण हाताने उपटून काढा.",
+            "पानांवर तांबेरा रोगाचे शुरुआती ठिपके दिसतात का ते तपासा."
+          ]
+        }
+      },
+      {
+        "id": "booting_flowering",
+        "name": {
+          "en": "Booting & Flowering",
+          "hi": "बाली निकलना एवं फूल आना",
+          "mr": "ओंब्या येणे व फुलोरा"
+        },
+        "startDayAfterSowing": 66,
+        "endDayAfterSowing": 90,
+        "irrigationSensitivity": "high",
+        "tasks": {
+          "en": [
+            "Prevent moisture stress during heading and flowering; irrigate only on calm days to avoid lodging.",
+            "Monitor earheads for aphids and seek KVK advice before any chemical intervention."
+          ],
+          "hi": [
+            "बाली निकलते और फूल आते समय पानी की कमी न होने दें; फसल गिरने से बचाने के लिए तेज हवा में सिंचाई न करें।",
+            "बालियों पर माहू की निगरानी करें और किसी भी दवा से पहले कृषि विज्ञान केंद्र की सलाह लें।"
+          ],
+          "mr": [
+            "ओंब्या बाहेर पडताना व फुलोऱ्यात पाण्याचा ताण टाळा; पीक लोळू नये म्हणून वारा शांत असतानाच पाणी द्या.",
+            "ओंब्यांवर माव्याची पाहणी करा आणि फवारणीपूर्वी कृषी विज्ञान केंद्राचा सल्ला घ्या."
+          ]
+        }
+      },
+      {
+        "id": "milking_dough",
+        "name": {
+          "en": "Milk & Dough Grain Filling",
+          "hi": "दुधिया एवं दाना भरने की अवस्था",
+          "mr": "दाणे दुधाळ व चीक भरण्याची अवस्था"
+        },
+        "startDayAfterSowing": 91,
+        "endDayAfterSowing": 108,
+        "irrigationSensitivity": "high",
+        "tasks": {
+          "en": [
+            "Provide a light final irrigation at milking/soft dough stage only when soil is dry and wind is low.",
+            "Watch for loose smut dark earheads and remove them carefully in a bag."
+          ],
+          "hi": [
+            "दुधिया अवस्था में मिट्टी सूखी हो और हवा धीमी हो तभी अंतिम हल्की सिंचाई दें।",
+            "काली कंडुआ वाली बालियां दिखें तो थैली में बंद कर सावधानी से खेत से बाहर निकालें।"
+          ],
+          "mr": [
+            "दाणे दुधाळ असताना जमीन कोरडी व वारा शांत असल्यासच शेवटचे हलके पाणी द्या.",
+            "काजळी (लूज स्मट) पडलेल्या ओंब्या पिशवीत झाकून काळजीपूर्वक वेगळ्या काढा."
+          ]
+        }
+      },
+      {
+        "id": "maturity_harvest",
+        "name": {
+          "en": "Maturity & Harvesting",
+          "hi": "पकना एवं कटाई",
+          "mr": "पीक पक्व होणे व काढणी"
+        },
+        "startDayAfterSowing": 109,
+        "endDayAfterSowing": 120,
+        "irrigationSensitivity": "low",
+        "tasks": {
+          "en": [
+            "Stop irrigation about 15 days before harvest for uniform grain hardening.",
+            "Check 5-day dry weather forecast before harvesting, threshing, and drying grain."
+          ],
+          "hi": [
+            "दाने सख्त और एक समान पकने के लिए कटाई से लगभग 15 दिन पहले सिंचाई बंद करें।",
+            "कटाई, मड़ाई और सुखाने से पहले 5 दिन का साफ मौसम अनुमान देखें।"
+          ],
+          "mr": [
+            "दाणे एकसमान कडक होण्यासाठी काढणीपूर्वी सुमारे 15 दिवस पाणी बंद करा.",
+            "काढणी, मळणी व धान्य वाळवण्यापूर्वी पुढील 5 दिवसांचा कोरड्या हवामानाचा अंदाज पहा."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "crop": "maize",
+    "totalDurationDays": 105,
+    "stages": [
+      {
+        "id": "germination",
+        "name": {
+          "en": "Germination & Emergence",
+          "hi": "अंकुरण एवं उगाव",
+          "mr": "उगवण व रोप अवस्था"
+        },
+        "startDayAfterSowing": 0,
+        "endDayAfterSowing": 12,
+        "irrigationSensitivity": "high",
+        "tasks": {
+          "en": [
+            "Keep furrows well-drained because young maize plants cannot tolerate standing water.",
+            "Inspect newly unfolded whorl leaves for early Fall Armyworm window-pane feeding."
+          ],
+          "hi": [
+            "कुंडों में पानी न रुकने दें क्योंकि मक्का के छोटे पौधे जलभराव सहन नहीं कर पाते।",
+            "नई पत्तियों के गोभ में फॉल आर्मीवर्म (सैनिक कीट) के शुरुआती खुरचने के निशान देखें।"
+          ],
+          "mr": [
+            "सऱ्यांमधून पाण्याचा योग्य निचरा करा कारण मक्याची कोवळी रोपे साचलेले पाणी सहन करू शकत नाहीत.",
+            "नवीन उघडलेल्या पोंग्यांवर लष्करी अळीने (फॉल आर्मीवर्म) पापुद्रा खरवडला आहे का ते पहा."
+          ]
+        }
+      },
+      {
+        "id": "knee_high",
+        "name": {
+          "en": "Knee-High Vegetative",
+          "hi": "घुटने तक की वृद्धि अवस्था",
+          "mr": "गुडघ्याएवढी वाढ अवस्था"
+        },
+        "startDayAfterSowing": 13,
+        "endDayAfterSowing": 35,
+        "irrigationSensitivity": "medium",
+        "tasks": {
+          "en": [
+            "Complete weeding and light earthing up around stems to support growth and drainage.",
+            "Check leaf whorls for sawdust-like frass from Fall Armyworm and consult KVK for safe IPM steps."
+          ],
+          "hi": [
+            "निराई पूरी करें और पौधों को सहारा व जल निकासी के लिए जड़ों के पास हल्की मिट्टी चढ़ाएं।",
+            "पत्ती के गोभ में फॉल आर्मीवर्म की बीट जैसे निशान देखें और सुरक्षित नियंत्रण के लिए कृषि विज्ञान केंद्र से पूछें।"
+          ],
+          "mr": [
+            "तण काढून रोपांच्या बुंध्याशी हलकी माती लावा जेणेकरून पीक मजबूत राहील आणि पाणी निचरेल.",
+            "पोंग्यात लष्करी अळीची विष्ठा दिसते का ते तपासा व सुरक्षित नियंत्रणासाठी कृषी विज्ञान केंद्राशी संपर्क साधा."
+          ]
+        }
+      },
+      {
+        "id": "tasseling_silking",
+        "name": {
+          "en": "Tasseling & Silking",
+          "hi": "मंजर (टैसल) एवं रेशे (सिल्क) निकलना",
+          "mr": "तुरा व कणीस केस येण्याची अवस्था"
+        },
+        "startDayAfterSowing": 36,
+        "endDayAfterSowing": 62,
+        "irrigationSensitivity": "high",
+        "tasks": {
+          "en": [
+            "Tasseling and silking are peak water-sensitive stages: irrigate if root zone is dry and rain is absent.",
+            "Avoid daytime foliar sprays during active morning pollination."
+          ],
+          "hi": [
+            "मंजर और रेशे निकलते समय पानी बहुत जरूरी होता है; जड़ मिट्टी सूखी हो और बारिश न हो तो सिंचाई करें।",
+            "सुबह परागण के सक्रिय समय में पत्तियों पर किसी भी छिड़काव से बचें।"
+          ],
+          "mr": [
+            "तुरा व कणीस केस येताना पाण्याची सर्वाधिक गरज असते; मुळांजवळ जमीन कोरडी व पाऊस नसल्यास पाणी द्या.",
+            "सकाळी परागीभवन होत असताना फवारणी करणे टाळा."
+          ]
+        }
+      },
+      {
+        "id": "cob_grain_filling",
+        "name": {
+          "en": "Cob Development & Grain Filling",
+          "hi": "भुट्टा बनना एवं दाना भरना",
+          "mr": "कणीस भरणे व दाणे पोसणे"
+        },
+        "startDayAfterSowing": 63,
+        "endDayAfterSowing": 88,
+        "irrigationSensitivity": "high",
+        "tasks": {
+          "en": [
+            "Maintain steady root-zone moisture for plump cob kernels without flooding furrows.",
+            "Inspect cob tips for earworm damage and monitor stem borer pinholes."
+          ],
+          "hi": [
+            "भुट्टे में दाने अच्छे भरने के लिए जड़ों में संतुलित नमी बनाए रखें, खेत में पानी न भरें।",
+            "भुट्टे के सिरे पर सुंडी और तना छेदक के लक्षणों की जांच करें।"
+          ],
+          "mr": [
+            "कणसात दाणे टपोरे भरण्यासाठी मुळांजवळ समतोल ओलावा राखा, पण पाणी साचू देऊ नका.",
+            "कणसाच्या टोकावर अळी किंवा खोडकिडीच्या छिद्रांची पाहणी करा."
+          ]
+        }
+      },
+      {
+        "id": "maturity_harvest",
+        "name": {
+          "en": "Physiological Maturity & Harvest",
+          "hi": "पकना एवं कटाई",
+          "mr": "कणीस पक्व होणे व काढणी"
+        },
+        "startDayAfterSowing": 89,
+        "endDayAfterSowing": 105,
+        "irrigationSensitivity": "low",
+        "tasks": {
+          "en": [
+            "Withhold irrigation once cob husks dry and turn pale brown.",
+            "Harvest cobs in dry weather; shell and sun-dry grains thoroughly to avoid storage mold."
+          ],
+          "hi": [
+            "भुट्टे के छिलके सूखकर हल्के भूरे होने पर सिंचाई बंद करें।",
+            "साफ मौसम में भुट्टे तोड़ें; फफूंद से बचाने के लिए दाने निकालकर अच्छी तरह धूप में सुखाएं।"
+          ],
+          "mr": [
+            "कणसाची पाने वाळून फिकट तपकिरी होताच पाणी बंद करा.",
+            "कोरड्या हवामानात कणसे काढा; बुरशी टाळण्यासाठी दाणे मळून उन्हात चांगले वाळवा."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "crop": "bajra",
+    "totalDurationDays": 88,
+    "stages": [
+      {
+        "id": "germination",
+        "name": {
+          "en": "Germination & Emergence",
+          "hi": "अंकुरण एवं उगाव",
+          "mr": "उगवण व रोप अवस्था"
+        },
+        "startDayAfterSowing": 0,
+        "endDayAfterSowing": 10,
+        "irrigationSensitivity": "medium",
+        "tasks": {
+          "en": [
+            "Thin crowded seedlings around 10–12 days after sowing when soil has light moisture.",
+            "Loosen crust gently if light rain hardens topsoil over emerging sprouts."
+          ],
+          "hi": [
+            "हल्की नमी होने पर बुवाई के 10–12 दिन में घने पौधों की छंटाई कर उचित दूरी बनाएं।",
+            "हल्की बारिश के बाद ऊपरी परत सख्त होने पर अंकुरण के लिए मिट्टी हल्की भुरभुरी करें।"
+          ],
+          "mr": [
+            "जमिनीत हलका ओलावा असताना पेरणीनंतर 10–12 दिवसांत दाट रोपांची विरळणी करून अंतर राखा.",
+            "हलक्या पावसानंतर जमिनीवर कडक थर जमा झाल्यास उगवणीसाठी वरचा थर हलका मोकळा करा."
+          ]
+        }
+      },
+      {
+        "id": "vegetative_tillering",
+        "name": {
+          "en": "Tillering & Vegetative Growth",
+          "hi": "कल्ले फूटना एवं वानस्पतिक वृद्धि",
+          "mr": "फुटवे येणे व शाखीय वाढ"
+        },
+        "startDayAfterSowing": 11,
+        "endDayAfterSowing": 30,
+        "irrigationSensitivity": "low",
+        "tasks": {
+          "en": [
+            "Do timely hoeing before 25 days to remove weeds and conserve monsoon moisture.",
+            "Pull out any pale, deformed downy mildew plants early before spores spread."
+          ],
+          "hi": [
+            "खरपतवार हटाने और वर्षा नमी बचाने के लिए 25 दिन से पहले गुड़ाई पूरी करें।",
+            "डाउनी मिल्ड्यू (जोगिया रोग) से प्रभावित हल्के पीले पौधों को शुरुआती चरण में ही निकाल दें।"
+          ],
+          "mr": [
+            "तण काढण्यासाठी आणि पावसाचा ओलावा जिरवण्यासाठी 25 दिवसांच्या आत कोळपणी पूर्ण करा.",
+            "केवडा (डाउनी मिल्ड्यू) रोगाची लागण झालेली पिवळसर रोपे सुरुवातीलाच उपटून नष्ट करा."
+          ]
+        }
+      },
+      {
+        "id": "booting_flowering",
+        "name": {
+          "en": "Booting & Earhead Flowering",
+          "hi": "सिरा निकलना एवं फूल आना",
+          "mr": "कणीस बाहेर पडणे व फुलोरा"
+        },
+        "startDayAfterSowing": 31,
+        "endDayAfterSowing": 55,
+        "irrigationSensitivity": "high",
+        "tasks": {
+          "en": [
+            "Give one protective irrigation only if a prolonged dry spell hits during flowering and no rain is forecast.",
+            "Watch earheads for sticky honeydew drops (ergot) during humid cloudy weather and consult KVK."
+          ],
+          "hi": [
+            "फूल आते समय लंबा सूखा पड़े और बारिश की संभावना न हो तभी एक जीवनरक्षक सिंचाई दें।",
+            "बादल और नमी वाले मौसम में बालियों पर अरगट (चिपचिपा रस) दिखे तो कृषि विज्ञान केंद्र से सलाह लें।"
+          ],
+          "mr": [
+            "फुलोऱ्यात मोठा पावसाचा खंड पडल्यास आणि पावसाचा अंदाज नसल्यासच एक संरक्षित पाणी द्या.",
+            "ढगाळ व दमट हवामानात कणसांवर चिकटा (अरगट) दिसल्यास कृषी विज्ञान केंद्राचा सल्ला घ्या."
+          ]
+        }
+      },
+      {
+        "id": "grain_filling",
+        "name": {
+          "en": "Milking & Grain Filling",
+          "hi": "दुधिया एवं दाना भरना",
+          "mr": "दाणे भरणे"
+        },
+        "startDayAfterSowing": 56,
+        "endDayAfterSowing": 74,
+        "irrigationSensitivity": "medium",
+        "tasks": {
+          "en": [
+            "Guard ripening earheads from birds in early morning and late afternoon.",
+            "Ensure field drains freely if late showers arrive; bajra dislikes waterlogging."
+          ],
+          "hi": [
+            "सुबह और शाम के समय पकती हुई बालियों की पक्षियों से रखवाली करें।",
+            "देर से बारिश होने पर खेत से पानी निकलने दें; बाजरा जलभराव बर्दाश्त नहीं करता।"
+          ],
+          "mr": [
+            "सकाळी व संध्याकाळी दाणे भरणाऱ्या कणसांचे पक्ष्यांपासून रक्षण करा.",
+            "परतीचा पाऊस झाल्यास शेतातून पाणी निचरा होईल याची काळजी घ्या; बाजरीत पाणी साचू देऊ नका."
+          ]
+        }
+      },
+      {
+        "id": "maturity_harvest",
+        "name": {
+          "en": "Maturity & Harvesting",
+          "hi": "पकना एवं कटाई",
+          "mr": "पीक पक्व होणे व काढणी"
+        },
+        "startDayAfterSowing": 75,
+        "endDayAfterSowing": 88,
+        "irrigationSensitivity": "low",
+        "tasks": {
+          "en": [
+            "Cut earheads once grains turn hard and stalks yellow.",
+            "Check 3-day dry weather window before threshing and dry earheads off bare damp ground."
+          ],
+          "hi": [
+            "दाने सख्त होने और डंठल पीले पड़ने पर बालियों की कटाई करें।",
+            "मड़ाई से पहले 3 दिन सूखे मौसम का अनुमान देखें और बालियों को गीली जमीन से ऊपर सुखाएं।"
+          ],
+          "mr": [
+            "दाणे कडक होऊन ताटे पिवळी पडताच कणसांची काढणी करा.",
+            "मळणीपूर्वी 3 दिवसांचा कोरड्या हवामानाचा अंदाज तपासा आणि कणसे ओल्या जमिनीवर न ठेवता वाळवा."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "crop": "onion",
+    "totalDurationDays": 120,
+    "stages": [
+      {
+        "id": "establishment",
+        "name": {
+          "en": "Establishment & Early Leaf Growth",
+          "hi": "रोपाई स्थापना एवं शुरुआती पत्तियां",
+          "mr": "रोप लागवड व स्थिरावणे"
+        },
+        "startDayAfterSowing": 0,
+        "endDayAfterSowing": 20,
+        "irrigationSensitivity": "high",
+        "tasks": {
+          "en": [
+            "Keep shallow surface soil lightly moist without flooding so roots establish evenly.",
+            "Watch leaves for silver-white streaks caused by early onion thrips during dry weather."
+          ],
+          "hi": [
+            "जड़ों की अच्छी पकड़ के लिए ऊपरी मिट्टी में हल्की नमी रखें, खेत में पानी न भरें।",
+            "सूखे दिनों में पत्तियों पर थ्रिप्स के कारण बनने वाली सफेद धारियों की जांच करें।"
+          ],
+          "mr": [
+            "उथळ मुळे चांगली रुजण्यासाठी वरच्या थरात हलका ओलावा राखा; पाणी साचू देऊ नका.",
+            "कोरड्या हवामानात पातीवर फुलकिड्यांमुळे (थ्रिप्स) पडणाऱ्या पांढरट रेषांची तपासणी करा."
+          ]
+        }
+      },
+      {
+        "id": "vegetative",
+        "name": {
+          "en": "Active Vegetative Leaf Growth",
+          "hi": "पत्तियों की सक्रिय वृद्धि",
+          "mr": "पातीची सक्रिय वाढ"
+        },
+        "startDayAfterSowing": 21,
+        "endDayAfterSowing": 50,
+        "irrigationSensitivity": "high",
+        "tasks": {
+          "en": [
+            "Perform careful shallow hand weeding without disturbing shallow feeder roots.",
+            "Inspect foliage for purple blotch spots after heavy dew or rain and consult KVK if spreading."
+          ],
+          "hi": [
+            "ऊपरी जड़ों को नुकसान पहुंचाए बिना हाथ से सावधानीपूर्वक हल्की निराई करें।",
+            "ओस या बारिश के बाद पत्तियों पर बैंगनी धब्बा रोग देखें और फैलने पर कृषि विज्ञान केंद्र से सलाह लें।"
+          ],
+          "mr": [
+            "उथळ मुळांना इजा होणार नाही अशा रीतीने काळजीपूर्वक हलकी खुरपणी करा.",
+            "दव किंवा पावसानंतर पातीवर करपा (पर्पल ब्लॉच) रोगाचे डाग तपासत राहा व वाढल्यास कृषी विज्ञान केंद्राशी बोला."
+          ]
+        }
+      },
+      {
+        "id": "bulb_initiation",
+        "name": {
+          "en": "Bulb Initiation",
+          "hi": "कंद बनना प्रारंभ",
+          "mr": "कांदा पोसण्यास सुरुवात"
+        },
+        "startDayAfterSowing": 51,
+        "endDayAfterSowing": 78,
+        "irrigationSensitivity": "high",
+        "tasks": {
+          "en": [
+            "Maintain regular, light irrigation intervals; avoid sudden dry-then-heavy irrigation swings to reduce bulb splitting.",
+            "Install blue sticky traps to monitor thrips buildup."
+          ],
+          "hi": [
+            "कंद फटने से बचाने के लिए नियमित हल्की सिंचाई रखें; अचानक सूखे के बाद भारी पानी न दें।",
+            "थ्रिप्स कीट की निगरानी के लिए खेत में नीले चिपचिपे जाल लगाएं।"
+          ],
+          "mr": [
+            "कांदा दुभंगू नये म्हणून नियमित व हलक्या अंतराने पाणी द्या; अचानक कोरडा व मग भरपूर पाण्याचा ताण टाळा.",
+            "फुलकिड्यांच्या निरीक्षणासाठी शेतात निळे चिकट सापळे लावा."
+          ]
+        }
+      },
+      {
+        "id": "bulb_development",
+        "name": {
+          "en": "Bulb Enlargement",
+          "hi": "कंद का विकास",
+          "mr": "कांदा मोठा होण्याची अवस्था"
+        },
+        "startDayAfterSowing": 79,
+        "endDayAfterSowing": 102,
+        "irrigationSensitivity": "medium",
+        "tasks": {
+          "en": [
+            "Gradually widen irrigation gaps as bulbs size up; drain any unseasonal rain immediately.",
+            "Separate early-bolted flower stalks because bolted bulbs do not store well."
+          ],
+          "hi": [
+            "कंद मोटे होने पर सिंचाई का अंतराल थोड़ा बढ़ाएं और बेमौसम बारिश का पानी तुरंत निकालें।",
+            "डंठल निकले (बोल्टिंग) पौधों को अलग कर दें क्योंकि ऐसे कंद भंडारण में जल्दी खराब होते हैं।"
+          ],
+          "mr": [
+            "कांदा मोठा होत असताना पाण्याच्या पाळ्यांतील अंतर हळूहळू वाढवा व अवकाळी पावसाचे पाणी लगेच काढा.",
+            "डेंगळे आलेले कांदे वेगळे काढा कारण असे कांदे चाळीत टिकत नाहीत."
+          ]
+        }
+      },
+      {
+        "id": "neck_fall_harvest",
+        "name": {
+          "en": "Neck Fall, Curing & Harvest",
+          "hi": "गर्दन झुकना, सुखाई एवं खुदाई",
+          "mr": "माना पडणे, सुकवणी व काढणी"
+        },
+        "startDayAfterSowing": 103,
+        "endDayAfterSowing": 120,
+        "irrigationSensitivity": "low",
+        "tasks": {
+          "en": [
+            "Stop irrigation 12–15 days before lifting once ~50% necks fall over naturally.",
+            "Cure harvested bulbs under shade with tops covering bulbs for 4–5 days, protected from rain."
+          ],
+          "hi": [
+            "लगभग 50% गर्दन अपने आप झुकने पर खुदाई से 12–15 दिन पहले सिंचाई बंद करें।",
+            "खुदाई के बाद पत्तियों से ढककर छाया में 4–5 दिन सुखाएं और बारिश से बचाकर रखें।"
+          ],
+          "mr": [
+            "सुमारे 50% माना नैसर्गिकरीत्या पडल्यानंतर काढणीपूर्वी 12–15 दिवस पाणी बंद करा.",
+            "काढलेल्या कांद्यावर शेजारच्या रांगेची पात झाकून सावलीत 4–5 दिवस सुकवा व पावसापासून वाचवा."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "crop": "jowar",
+    "totalDurationDays": 115,
+    "stages": [
+      {
+        "id": "germination",
+        "name": {
+          "en": "Germination & Seedling",
+          "hi": "अंकुरण एवं पौध अवस्था",
+          "mr": "उगवण व रोप अवस्था"
+        },
+        "startDayAfterSowing": 0,
+        "endDayAfterSowing": 14,
+        "irrigationSensitivity": "medium",
+        "tasks": {
+          "en": [
+            "Inspect central shoots during the first 3 weeks for shoot fly dead-heart symptoms.",
+            "Keep rows clear of standing rainwater."
+          ],
+          "hi": [
+            "पहले 3 सप्ताह में मुख्य तने में शूट फ्लाई (तना मक्खी) से सूखी गोभ की जांच करें।",
+            "पौधों की कतारों में बारिश का पानी न रुकने दें।"
+          ],
+          "mr": [
+            "पहिल्या 3 आठवड्यांत खोडमाशीमुळे मधला पोंगा सुकतो (पोंगेमर) का ते पहा.",
+            "ओळींमध्ये पावसाचे पाणी साचून राहणार नाही याची काळजी घ्या."
+          ]
+        }
+      },
+      {
+        "id": "vegetative",
+        "name": {
+          "en": "Vegetative Growth & Conservation",
+          "hi": "वानस्पतिक वृद्धि एवं नमी संरक्षण",
+          "mr": "शाखीय वाढ व ओलावा संवर्धन"
+        },
+        "startDayAfterSowing": 15,
+        "endDayAfterSowing": 42,
+        "irrigationSensitivity": "low",
+        "tasks": {
+          "en": [
+            "Carry out timely hoeing to close surface cracks in black soil and conserve moisture.",
+            "Pull out shoot-fly affected dead-heart plants and dispose of them away from the field."
+          ],
+          "hi": [
+            "काली मिट्टी की दरारें बंद कर नमी बचाने के लिए समय पर कोड़नी/गुड़ाई करें।",
+            "शूट फ्लाई से प्रभावित सूखी गोभ वाले पौधे उखाड़कर खेत से बाहर नष्ट करें।"
+          ],
+          "mr": [
+            "काळ्या जमिनीतील भेगा बुजवून ओलावा टिकवण्यासाठी वेळेत कोळपणी करा.",
+            "खोडमाशीमुळे पोंगा सुकलेली रोपे उपटून शेताबाहेर सुरक्षित नष्ट करा."
+          ]
+        }
+      },
+      {
+        "id": "booting_flowering",
+        "name": {
+          "en": "Booting & Panicle Flowering",
+          "hi": "भुट्टा बनना एवं फूल आना",
+          "mr": "कणीस पोटरीत येणे व फुलोरा"
+        },
+        "startDayAfterSowing": 43,
+        "endDayAfterSowing": 72,
+        "irrigationSensitivity": "high",
+        "tasks": {
+          "en": [
+            "Give protective irrigation at booting/flowering if root soil is dry and no rain is forecast.",
+            "Check panicles in cool/humid mornings for sugary disease (ergot) or earhead midge."
+          ],
+          "hi": [
+            "जड़ मिट्टी सूखी हो और बारिश न हो तो भुट्टा बनते और फूल आते समय सिंचाई दें।",
+            "ठंडी व नम सुबह में बालियों पर चिका (अरगट) रोग या मिज कीट के लक्षण देखें।"
+          ],
+          "mr": [
+            "मुळांजवळ जमीन कोरडी असून पाऊस नसेल तर कणीस पोटरीत येताना व फुलोऱ्यात पाणी द्या.",
+            "थंड व दमट सकाळी कणसावर चिकटा रोग किंवा मिजमाशीचा प्रादुर्भाव पहा."
+          ]
+        }
+      },
+      {
+        "id": "grain_filling",
+        "name": {
+          "en": "Milk & Dough Grain Filling",
+          "hi": "दुधिया एवं दाना भरना",
+          "mr": "दाणे भरणे व हुरडा अवस्था"
+        },
+        "startDayAfterSowing": 73,
+        "endDayAfterSowing": 96,
+        "irrigationSensitivity": "medium",
+        "tasks": {
+          "en": [
+            "Protect milky and dough-stage panicles from bird feeding.",
+            "Provide one light irrigation only if severe dryness occurs early in grain filling."
+          ],
+          "hi": [
+            "दुधिया व दाना भरने की अवस्था में पक्षियों से बालियों की सुरक्षा करें।",
+            "दाना भरने की शुरुआत में बहुत अधिक सूखा हो तभी हल्की सिंचाई करें।"
+          ],
+          "mr": [
+            "दाणे दुधाळ असताना कणसांचे पक्ष्यांपासून संरक्षण करा.",
+            "दाणे भरण्याच्या सुरुवातीला तीव्र ताण जाणवल्यासच हलके पाणी द्या."
+          ]
+        }
+      },
+      {
+        "id": "maturity_harvest",
+        "name": {
+          "en": "Maturity & Harvest",
+          "hi": "पकना एवं कटाई",
+          "mr": "कणसे पक्व होणे व काढणी"
+        },
+        "startDayAfterSowing": 97,
+        "endDayAfterSowing": 115,
+        "irrigationSensitivity": "low",
+        "tasks": {
+          "en": [
+            "Harvest earheads when grains become hard and dry at the base.",
+            "Check weather forecast to prevent rain wetting ripe earheads (reduces black grain mold); thresh on clean tarp."
+          ],
+          "hi": [
+            "दाने सख्त होने पर बालियों की कटाई करें।",
+            "दाने काले पड़ने से बचाने के लिए पकी बालियों को बारिश से बचाएं और साफ तिरपाल पर मड़ाई करें।"
+          ],
+          "mr": [
+            "दाणे टणक झाल्यावर कणसांची काढणी करा.",
+            "दाण्यांवर काळी बुरशी येऊ नये म्हणून पक्व कणसे पावसापासून वाचवा व स्वच्छ ताडपत्रीवर मळणी करा."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "crop": "gram",
+    "totalDurationDays": 105,
+    "stages": [
+      {
+        "id": "germination",
+        "name": {
+          "en": "Germination & Emergence",
+          "hi": "अंकुरण एवं उगाव",
+          "mr": "उगवण व प्रारंभिक अवस्था"
+        },
+        "startDayAfterSowing": 0,
+        "endDayAfterSowing": 15,
+        "irrigationSensitivity": "medium",
+        "tasks": {
+          "en": [
+            "Avoid flooding newly sown gram; gram is highly sensitive to standing water and wilt.",
+            "Check early seedlings in patches for cutworm or collar rot signs."
+          ],
+          "hi": [
+            "बुवाई के बाद खेत में पानी न भरने दें; चना जलभराव और उकठा रोग के प्रति संवेदनशील है।",
+            "शुरुआती पौधों में कटुआ इल्ली या जड़ गलन के लक्षणों की जांच करें।"
+          ],
+          "mr": [
+            "पेरलेल्या हरभऱ्याला जादा पाणी देऊ नका; हरभरा पाणी साचण्यास व मर रोगास अत्यंत संवेदनशील असतो.",
+            "सुरुवातीच्या रोपांवर कटुआ अळी किंवा मूळकुजव्याची लक्षणे तपासत राहा."
+          ]
+        }
+      },
+      {
+        "id": "vegetative_branching",
+        "name": {
+          "en": "Branching & Vegetative",
+          "hi": "शाखा विस्तार एवं वानस्पतिक वृद्धि",
+          "mr": "फांद्या फुटणे व शाखीय वाढ"
+        },
+        "startDayAfterSowing": 16,
+        "endDayAfterSowing": 38,
+        "irrigationSensitivity": "low",
+        "tasks": {
+          "en": [
+            "Carry out one shallow weeding around 25 days; pinch apical tips (nipping) around 30–35 days if growth is vigorous to encourage branching.",
+            "Skip irrigation if residual soil moisture remains moderate."
+          ],
+          "hi": [
+            "लगभग 25 दिन पर हल्की निराई करें; अच्छी बढ़वार हो तो 30–35 दिन में ऊपरी कोपल (खुटवाई) तोड़ें ताकि शाखाएं बढ़ें।",
+            "मिट्टी में मध्यम नमी बनी रहने पर अनावश्यक सिंचाई न करें।"
+          ],
+          "mr": [
+            "सुमारे 25 दिवसांनी हलकी खुरपणी करा; जोमदार वाढ असल्यास 30–35 दिवसांनी शेंडे खुडून घ्या म्हणजे फांद्या वाढतील.",
+            "जमिनीत मध्यम ओलावा असल्यास विनाकारण पाणी देणे टाळा."
+          ]
+        }
+      },
+      {
+        "id": "pre_flowering_flowering",
+        "name": {
+          "en": "Pre-Flowering & Flowering",
+          "hi": "फूल पूर्व एवं फूल अवस्था",
+          "mr": "कळी व फुलोरा अवस्था"
+        },
+        "startDayAfterSowing": 39,
+        "endDayAfterSowing": 62,
+        "irrigationSensitivity": "high",
+        "tasks": {
+          "en": [
+            "Provide one light irrigation just before flowering if root soil is dry (never flood the field).",
+            "Install pheromone traps and bird perches to monitor Gram Pod Borer (Helicoverpa).",
+            "Consult local KVK or agriculture officer if pod borer eggs or tiny larvae appear."
+          ],
+          "hi": [
+            "जड़ मिट्टी सूखी हो तो फूल आने से ठीक पहले एक हल्की सिंचाई दें (खेत में पानी न भरें)।",
+            "चना फली छेदक इल्ली की निगरानी के लिए फेरोमोन ट्रैप और पक्षी खूंटे लगाएं।",
+            "फली छेदक के अंडे या छोटी इल्ली दिखें तो कृषि विज्ञान केंद्र या अधिकारी से सलाह लें।"
+          ],
+          "mr": [
+            "मुळांजवळ जमीन कोरडी असल्यास फुलोऱ्यापूर्वी एक हलके पाणी द्या (पाणी साचू देऊ नका).",
+            "घाटेअळीच्या निरीक्षणासाठी कामगंध सापळे व पक्षी थांबे उभारा.",
+            "घाटेअळीची अंडी किंवा लहान अळ्या दिसताच कृषी विज्ञान केंद्राचा सल्ला घ्या."
+          ]
+        }
+      },
+      {
+        "id": "pod_development",
+        "name": {
+          "en": "Pod Formation & Seed Filling",
+          "hi": "घेंटे (फली) बनना एवं दाना भरना",
+          "mr": "घाटे भरणे व दाणे पोसणे"
+        },
+        "startDayAfterSowing": 63,
+        "endDayAfterSowing": 86,
+        "irrigationSensitivity": "high",
+        "tasks": {
+          "en": [
+            "Give a second light irrigation only if root zone dries during pod development and no rain is forecast.",
+            "Scout pods in morning/evening hours for pod borer feeding holes."
+          ],
+          "hi": [
+            "फली बनते समय जड़ क्षेत्र सूखा हो और बारिश का अनुमान न हो तभी दूसरी हल्की सिंचाई दें।",
+            "सुबह या शाम के समय फलियों में फली छेदक इल्ली के छेद की जांच करें।"
+          ],
+          "mr": [
+            "घाटे भरताना मुळांजवळ जमीन कोरडी असून पावसाचा अंदाज नसल्यासच दुसरे हलके पाणी द्या.",
+            "सकाळी किंवा संध्याकाळी घाट्यांवर घाटेअळीने पाडलेल्या छिद्रांची पाहणी करा."
+          ]
+        }
+      },
+      {
+        "id": "maturity_harvest",
+        "name": {
+          "en": "Maturity & Harvesting",
+          "hi": "पकना एवं कटाई",
+          "mr": "घाटे पक्व होणे व काढणी"
+        },
+        "startDayAfterSowing": 87,
+        "endDayAfterSowing": 105,
+        "irrigationSensitivity": "low",
+        "tasks": {
+          "en": [
+            "Stop irrigation so pods mature evenly and do not rot.",
+            "Harvest when leaves turn reddish-brown/yellow and pods rattle; check weather before threshing."
+          ],
+          "hi": [
+            "फलियां एक साथ पकने और सड़न से बचाने के लिए सिंचाई बंद करें।",
+            "पत्तियां पीली-भूरी होने और फली खनकने पर कटाई करें; मड़ाई से पहले मौसम जरूर देखें।"
+          ],
+          "mr": [
+            "घाटे एकसमान पक्व होण्यासाठी व बुरशी टाळण्यासाठी पाणी बंद करा.",
+            "पाने पिवळसर-तपकिरी होऊन घाटे खुळखुळू लागताच काढणी करा; मळणीपूर्वी हवामानाचा अंदाज तपासा."
+          ]
+        }
+      }
+    ]
+  }
+]

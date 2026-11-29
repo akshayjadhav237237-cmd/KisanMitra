@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --km-bg: #f6f4ee;
+    --km-surface: #ffffff;
+    --km-earth: #fcfaf4;
+    --km-green: #166534;
+    --km-green-dark: #14532d;
+    --km-soil: #78350f;
+    --km-ink: #142217;
+  }
+
+  html {
+    font-size: 16px;
+    font-family:
+      system-ui,
+      -apple-system,
+      "Noto Sans Devanagari",
+      "Segoe UI",
+      Roboto,
+      "Helvetica Neue",
+      Arial,
+      sans-serif;
+    background-color: var(--km-bg);
+    color: var(--km-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html[data-text-size="large"] {
+    font-size: 19px;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--km-bg);
+    color: var(--km-ink);
+    line-height: 1.5;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 3px solid #eab308;
+    outline-offset: 2px;
+  }
+}
+
+/* Minimum 48x48px accessible touch targets for field usability */
+.touch-target {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+.touch-target-lg {
+  min-height: 54px;
+  min-width: 54px;
+}
+
+/* Smooth subtle skeleton loader & transitions */
+@keyframes km-pulse {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.km-skeleton {
+  animation: km-pulse 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .km-skeleton {
+    animation: none;
+  }
+}
+
+/* High-Contrast Outdoor Sunlight Mode */
+html[data-contrast="high"],
+html[data-contrast="high"] body {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+html[data-contrast="high"] .bg-white,
+html[data-contrast="high"] .bg-stone-50,
+html[data-contrast="high"] .bg-emerald-50,
+html[data-contrast="high"] .bg-green-50,
+html[data-contrast="high"] .bg-amber-50,
+html[data-contrast="high"] .bg-sky-50,
+html[data-contrast="high"] .bg-red-50,
+html[data-contrast="high"] .bg-slate-50 {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+html[data-contrast="high"] .border,
+html[data-contrast="high"] [class*="border-"] {
+  border-color: #000000 !important;
+}
+
+html[data-contrast="high"] .km-card {
+  background-color: #ffffff !important;
+  border: 2px solid #000000 !important;
+  box-shadow: none !important;
+  color: #000000 !important;
+}
+
+html[data-contrast="high"] .km-header {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-bottom: 3px solid #facc15 !important;
+}
+
+html[data-contrast="high"] .km-bottom-nav {
+  background-color: #ffffff !important;
+  border-top: 3px solid #000000 !important;
+}
+
+html[data-contrast="high"] .km-btn-primary {
+  background-color: #000000 !important;
+  color: #facc15 !important;
+  border: 2px solid #000000 !important;
+}
+
+html[data-contrast="high"] .km-text-muted {
+  color: #111827 !important;
+}
+
+html[data-contrast="high"] .text-slate-500,
+html[data-contrast="high"] .text-slate-600,
+html[data-contrast="high"] .text-stone-500,
+html[data-contrast="high"] .text-stone-600,
+html[data-contrast="high"] .text-gray-500,
+html[data-contrast="high"] .text-gray-600 {
+  color: #111827 !important;
+}
+
+html[data-contrast="high"] :focus-visible {
+  outline: 4px solid #000000 !important;
+  outline-offset: 2px;
+}

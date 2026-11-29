@@ -1,0 +1,57 @@
+{
+  "crop": "jowar",
+  "version": "1.0.0",
+  "validatedBy": "Validated by: [Agronomy Expert Placeholder — Pending local ICAR/MPKV verification]",
+  "thresholds": {
+    "drySoilThreshold": 0.28,
+    "wetSoilThreshold": 0.62,
+    "rainSkipMm48h": 8,
+    "rainSkipProbPct": 55,
+    "sprayMaxWindKmh": 16,
+    "sprayMaxRainProbPct": 40,
+    "heavyRainAlertMm": 35,
+    "heavyRainWatchMm": 20
+  },
+  "stages": [
+    {
+      "id": "germination",
+      "name": "Germination & Seedling",
+      "startDay": 0,
+      "endDay": 14,
+      "irrigationSensitivity": "medium",
+      "timingNote": "Inspect central shoots for early shoot fly symptoms and keep seedling rows drained."
+    },
+    {
+      "id": "vegetative",
+      "name": "Vegetative Growth & Conservation",
+      "startDay": 15,
+      "endDay": 42,
+      "irrigationSensitivity": "low",
+      "timingNote": "Carry out timely hoeing to close soil cracks and conserve residual moisture in this hardy phase."
+    },
+    {
+      "id": "booting_flowering",
+      "name": "Booting & Panicle Flowering",
+      "startDay": 43,
+      "endDay": 72,
+      "irrigationSensitivity": "high",
+      "timingNote": "Give protective irrigation at booting or flowering if root soil is dry and no rain is forecast."
+    },
+    {
+      "id": "grain_filling",
+      "name": "Milk & Dough Grain Filling",
+      "startDay": 73,
+      "endDay": 96,
+      "irrigationSensitivity": "medium",
+      "timingNote": "Protect milky panicles from birds; irrigate lightly only under severe early dryness."
+    },
+    {
+      "id": "maturity_harvest",
+      "name": "Maturity & Harvest",
+      "startDay": 97,
+      "endDay": 115,
+      "irrigationSensitivity": "low",
+      "timingNote": "Harvest dry hard earheads ahead of rain to reduce black grain mold and thresh on a clean tarp."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# KisanMitra — Documented Assumptions
+
+1. **Default Location**: When geolocation is unavailable, denied, or skipped, the default location is **Dhule, Maharashtra** (`lat: 20.9042`, `lon: 74.7749`). A curated list of Maharashtra & key Indian agricultural districts (including Nashik and Latur for demo profiles) is provided as an offline manual dropdown fallback.
+2. **Supported Crops (8)**: `cotton`, `soybean`, `wheat`, `maize`, `bajra`, `onion`, `jowar`, `gram`. Crop calendar stage day ranges and `/server/rules/<crop>.json` heuristics are representative Kharif/Rabi smallholder heuristics marked `"Validated by: Pending local agronomy expert review (draft ICAR/MPKV-aligned heuristics)"`.
+3. **NASA POWER Soil Moisture Data Lag**: Live queries to NASA POWER (`GWETTOP` surface soil wetness, `GWETROOT` root-zone wetness, `community=AG`) return `-999.0` fill values for the most recent 2–5 days due to satellite/assimilation latency. `/api/soil` therefore requests a 14-day window ending on the current UTC date, discards fill values (`<= -990`), extracts up to the latest 7 valid observation days, reports the actual `dataDateRange` (`start`..`end`), and computes `lagDays` + `lagNote`.
+4. **Soil Wetness Categorization**: NASA POWER `GWETTOP` and `GWETROOT` are dimensionless `0.0–1.0` wetness indices. We classify `< 0.35` as `"dry"`, `0.35–0.65` as `"moderate"`, and `> 0.65` as `"wet"`, prioritizing `GWETROOT` for deeper-rooted stages and `GWETTOP` for germination/early vegetative stages.
+5. **Weather Uncertainty Calculation**: Open-Meteo 7-day daily forecasts do not provide ensemble spread in the standard free forecast endpoint. We derive a transparent deterministic confidence level (`high` / `medium` / `low`) from:
+   - Spread/variability of `precipitation_probability_max` across days 1–3 vs days 4–7
+   - Presence of borderline convective rain probabilities (`30%–70%` uncertainty band)
+   - Forecast horizon distance (days 1–3 higher certainty than days 4–7)
+6. **Gemini API Usage & Fallback**:
+   - Server uses `@google/genai` Interactions API (`client.interactions.create`) with `model: "gemini-4-hydrogen"` and `store: false` so no farmer queries or photos are retained server-side.
+   - If `GEMINI_API_KEY` is blank, invalid, rate-limited, or offline, `/api/advisory`, `/api/triage`, and `/api/ask` automatically fall back to deterministic rule-based/template responses and clearly set `usedFallback: true` in the response metadata (never crashing).
+7. **Image Triage Payload Size**: To support low-bandwidth rural mobile connections, client-side Canvas compression (`src/lib/imageCompress.ts`) resizes uploaded/captured crop photos to max `1024px` longest edge at JPEG quality `0.75` and transmits base64 JSON (`<= 4MB` server Express limit) without persisting images on the server.
+8. **Voice & Notifications Browser Support**:
+   - Web Speech `SpeechRecognition` (`mr-IN`, `hi-IN`, `en-IN`) is supported primarily in Chromium browsers; unsupported browsers automatically display a clear notice and a text input box for `/api/ask`.
+   - `speechSynthesis` is triggered from user taps and fails gracefully if OS voices for `mr-IN` or `hi-IN` are absent.
+   - Local reminders use the `Notification` API when permitted, paired with a persistent in-app reminders list inside the Calendar page so reminders always work without push servers or permissions.
+9. **Privacy & No Accounts**: There is no login, registration, backend database, or user tracking. Exact GPS coordinates are used transiently in `/api/weather` and `/api/soil` requests only (with 30-minute in-memory caches rounded to 2 decimal places, ~1.1 km grid, for bandwidth efficiency).
+10. **Vite + Express Architecture**: Client runs on Vite (`http://localhost:5173`) and proxies `/api/*` to Express (`http://localhost:3001`) in development. Root `package.json` coordinates both via `concurrently` (or built-in scripts), and Express can also serve static `dist/` in production preview mode.
+
+11. **Gemini Model Configuration (`GEMINI_MODEL`)**: Replaced hardcoded `gemini-4-hydrogen` with environment-configured `GEMINI_MODEL`, defaulting to `gemini-3.8-flash` (listed as `Stable` in `aistudio.google.com/docs/models.md`), with 15s request timeouts, single retry on transient failures, `store: false`, and a non-blocking startup verification check.
+12. **Heat & Heavy Rain Thresholds**: Weather alert banners trigger heavy rain watch/alert at `>= 20 mm` / `>= 35 mm` daily rain over the next 72 hours, and heat stress alert at `tempMaxC >= 40 °C` over the next 72 hours from Open-Meteo.
+13. **Photo Triage Quality Gate**: Blurry, dark, over-compressed, or non-plant photos trigger a `needsRetake: true` structured response prompting the farmer to retake a well-lit close-up rather than guessing or giving a diagnosis.
+14. **Deployment Topology**: Supports both split deployment (Vercel static SPA + Render Express API using `VITE_API_BASE_URL` and `CORS_ORIGIN`) and single-service Render deployment (`SERVE_CLIENT=true` serving `dist/` directly from Express).

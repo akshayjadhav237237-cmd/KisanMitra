@@ -1,0 +1,65 @@
+{
+  "crop": "wheat",
+  "version": "1.0.0",
+  "validatedBy": "Validated by: [Agronomy Expert Placeholder — Pending local ICAR/MPKV verification]",
+  "thresholds": {
+    "drySoilThreshold": 0.36,
+    "wetSoilThreshold": 0.66,
+    "rainSkipMm48h": 10,
+    "rainSkipProbPct": 60,
+    "sprayMaxWindKmh": 15,
+    "sprayMaxRainProbPct": 40,
+    "heavyRainAlertMm": 30,
+    "heavyRainWatchMm": 18
+  },
+  "stages": [
+    {
+      "id": "germination",
+      "name": "Germination & Emergence",
+      "startDay": 0,
+      "endDay": 18,
+      "irrigationSensitivity": "medium",
+      "timingNote": "Check uniform emergence across beds and keep field bunds weed-free."
+    },
+    {
+      "id": "crown_root_initiation",
+      "name": "Crown Root Initiation (CRI)",
+      "startDay": 19,
+      "endDay": 35,
+      "irrigationSensitivity": "high",
+      "timingNote": "Crown Root Initiation around 21 DAS is the most critical irrigation window if soil is dry."
+    },
+    {
+      "id": "tillering_jointing",
+      "name": "Tillering & Jointing",
+      "startDay": 36,
+      "endDay": 65,
+      "irrigationSensitivity": "medium",
+      "timingNote": "Irrigate lightly at late tillering or jointing only when root wetness drops; remove broadleaf weeds."
+    },
+    {
+      "id": "booting_flowering",
+      "name": "Booting & Flowering",
+      "startDay": 66,
+      "endDay": 90,
+      "irrigationSensitivity": "high",
+      "timingNote": "Prevent moisture stress during heading and flowering; irrigate only on calm days to avoid lodging."
+    },
+    {
+      "id": "milking_dough",
+      "name": "Milk & Dough Grain Filling",
+      "startDay": 91,
+      "endDay": 108,
+      "irrigationSensitivity": "high",
+      "timingNote": "Provide a light final irrigation at milking stage only when soil is dry and wind is calm."
+    },
+    {
+      "id": "maturity_harvest",
+      "name": "Maturity & Harvesting",
+      "startDay": 109,
+      "endDay": 120,
+      "irrigationSensitivity": "low",
+      "timingNote": "Stop irrigation about 15 days before harvest for uniform grain hardening and plan dry threshing."
+    }
+  ]
+}

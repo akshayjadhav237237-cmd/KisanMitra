@@ -1,0 +1,57 @@
+{
+  "crop": "bajra",
+  "version": "1.0.0",
+  "validatedBy": "Validated by: [Agronomy Expert Placeholder — Pending local ICAR/MPKV verification]",
+  "thresholds": {
+    "drySoilThreshold": 0.26,
+    "wetSoilThreshold": 0.60,
+    "rainSkipMm48h": 8,
+    "rainSkipProbPct": 50,
+    "sprayMaxWindKmh": 16,
+    "sprayMaxRainProbPct": 40,
+    "heavyRainAlertMm": 35,
+    "heavyRainWatchMm": 20
+  },
+  "stages": [
+    {
+      "id": "germination",
+      "name": "Germination & Emergence",
+      "startDay": 0,
+      "endDay": 10,
+      "irrigationSensitivity": "medium",
+      "timingNote": "Thin crowded seedlings around 10–12 DAS when soil has light moisture and break any surface crust."
+    },
+    {
+      "id": "vegetative_tillering",
+      "name": "Tillering & Vegetative Growth",
+      "startDay": 11,
+      "endDay": 30,
+      "irrigationSensitivity": "low",
+      "timingNote": "Complete hoeing before 25 DAS to conserve rain moisture; bajra tolerates moderate dry spells well."
+    },
+    {
+      "id": "booting_flowering",
+      "name": "Booting & Earhead Flowering",
+      "startDay": 31,
+      "endDay": 55,
+      "irrigationSensitivity": "high",
+      "timingNote": "Provide one protective irrigation only if a prolonged dry spell hits flowering and no rain is forecast."
+    },
+    {
+      "id": "grain_filling",
+      "name": "Milking & Grain Filling",
+      "startDay": 56,
+      "endDay": 74,
+      "irrigationSensitivity": "medium",
+      "timingNote": "Guard ripening earheads from birds and drain late heavy showers promptly."
+    },
+    {
+      "id": "maturity_harvest",
+      "name": "Maturity & Harvesting",
+      "startDay": 75,
+      "endDay": 88,
+      "irrigationSensitivity": "low",
+      "timingNote": "Cut hard earheads and check a 3-day dry weather window before threshing."
+    }
+  ]
+}

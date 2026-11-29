@@ -1,0 +1,65 @@
+{
+  "crop": "cotton",
+  "version": "1.0.0",
+  "validatedBy": "Validated by: [Agronomy Expert Placeholder — Pending local ICAR/MPKV verification]",
+  "thresholds": {
+    "drySoilThreshold": 0.35,
+    "wetSoilThreshold": 0.65,
+    "rainSkipMm48h": 10,
+    "rainSkipProbPct": 60,
+    "sprayMaxWindKmh": 15,
+    "sprayMaxRainProbPct": 40,
+    "heavyRainAlertMm": 35,
+    "heavyRainWatchMm": 20
+  },
+  "stages": [
+    {
+      "id": "germination",
+      "name": "Germination & Emergence",
+      "startDay": 0,
+      "endDay": 15,
+      "irrigationSensitivity": "high",
+      "timingNote": "Check field emergence and avoid waterlogging."
+    },
+    {
+      "id": "vegetative",
+      "name": "Vegetative Growth & Branching",
+      "startDay": 16,
+      "endDay": 45,
+      "irrigationSensitivity": "medium",
+      "timingNote": "Complete weeding and open ridges and furrows to conserve rainwater."
+    },
+    {
+      "id": "squaring",
+      "name": "Square Formation",
+      "startDay": 46,
+      "endDay": 75,
+      "irrigationSensitivity": "high",
+      "timingNote": "Protect square formation from moisture stress and monitor pink bollworm traps."
+    },
+    {
+      "id": "flowering",
+      "name": "Flowering & Boll Setting",
+      "startDay": 76,
+      "endDay": 110,
+      "irrigationSensitivity": "high",
+      "timingNote": "Maintain steady root-zone moisture for boll setting and drain heavy showers promptly."
+    },
+    {
+      "id": "boll_development",
+      "name": "Boll Development",
+      "startDay": 111,
+      "endDay": 140,
+      "irrigationSensitivity": "medium",
+      "timingNote": "Provide light protective irrigation only if root moisture drops significantly; check lower bolls for rot."
+    },
+    {
+      "id": "boll_opening_harvest",
+      "name": "Boll Bursting & Picking",
+      "startDay": 141,
+      "endDay": 160,
+      "irrigationSensitivity": "low",
+      "timingNote": "Stop irrigation for clean boll bursting and pick dry opened bolls after morning dew evaporates."
+    }
+  ]
+}

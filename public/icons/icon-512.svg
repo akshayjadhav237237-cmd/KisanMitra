@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="KisanMitra logo">
+  <rect width="512" height="512" rx="96" fill="#166534" />
+  <circle cx="256" cy="256" r="184" fill="#14532d" stroke="#bbf7d0" stroke-width="10" />
+  <path
+    d="M256 384V198m0 0c0-60-48-102-112-102 0 64 42 112 112 112zm0 42c0-54 48-92 112-92 0 58-42 102-112 102z"
+    fill="#86efac"
+    stroke="#ffffff"
+    stroke-width="10"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M170 390h172"
+    stroke="#fde047"
+    stroke-width="16"
+    stroke-linecap="round"
+  />
+</svg>

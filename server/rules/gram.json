@@ -1,0 +1,57 @@
+{
+  "crop": "gram",
+  "version": "1.0.0",
+  "validatedBy": "Validated by: [Agronomy Expert Placeholder — Pending local ICAR/MPKV verification]",
+  "thresholds": {
+    "drySoilThreshold": 0.28,
+    "wetSoilThreshold": 0.58,
+    "rainSkipMm48h": 8,
+    "rainSkipProbPct": 50,
+    "sprayMaxWindKmh": 15,
+    "sprayMaxRainProbPct": 35,
+    "heavyRainAlertMm": 28,
+    "heavyRainWatchMm": 15
+  },
+  "stages": [
+    {
+      "id": "germination",
+      "name": "Germination & Emergence",
+      "startDay": 0,
+      "endDay": 15,
+      "irrigationSensitivity": "medium",
+      "timingNote": "Avoid flooding newly sown gram; excess water triggers wilt and collar rot."
+    },
+    {
+      "id": "vegetative_branching",
+      "name": "Branching & Vegetative",
+      "startDay": 16,
+      "endDay": 38,
+      "irrigationSensitivity": "low",
+      "timingNote": "Skip irrigation if residual moisture is moderate; nip apical tips at 30–35 DAS if growth is vigorous."
+    },
+    {
+      "id": "pre_flowering_flowering",
+      "name": "Pre-Flowering & Flowering",
+      "startDay": 39,
+      "endDay": 62,
+      "irrigationSensitivity": "high",
+      "timingNote": "Provide one light pre-flowering irrigation only if root soil is dry; never flood and monitor pod borer."
+    },
+    {
+      "id": "pod_development",
+      "name": "Pod Formation & Seed Filling",
+      "startDay": 63,
+      "endDay": 86,
+      "irrigationSensitivity": "high",
+      "timingNote": "Give a light irrigation only if root zone dries during pod filling and no rain is expected."
+    },
+    {
+      "id": "maturity_harvest",
+      "name": "Maturity & Harvesting",
+      "startDay": 87,
+      "endDay": 105,
+      "irrigationSensitivity": "low",
+      "timingNote": "Stop irrigation for uniform pod drying; harvest and thresh during clear dry weather."
+    }
+  ]
+}

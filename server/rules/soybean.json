@@ -1,0 +1,57 @@
+{
+  "crop": "soybean",
+  "version": "1.0.0",
+  "validatedBy": "Validated by: [Agronomy Expert Placeholder — Pending local ICAR/MPKV verification]",
+  "thresholds": {
+    "drySoilThreshold": 0.36,
+    "wetSoilThreshold": 0.64,
+    "rainSkipMm48h": 10,
+    "rainSkipProbPct": 60,
+    "sprayMaxWindKmh": 14,
+    "sprayMaxRainProbPct": 35,
+    "heavyRainAlertMm": 35,
+    "heavyRainWatchMm": 18
+  },
+  "stages": [
+    {
+      "id": "germination",
+      "name": "Germination & Seedling",
+      "startDay": 0,
+      "endDay": 12,
+      "irrigationSensitivity": "high",
+      "timingNote": "Verify uniform row emergence and drain excess rainwater from low spots."
+    },
+    {
+      "id": "vegetative",
+      "name": "Vegetative Growth",
+      "startDay": 13,
+      "endDay": 35,
+      "irrigationSensitivity": "medium",
+      "timingNote": "Complete inter-cultivation before canopy closure and keep drainage furrows open."
+    },
+    {
+      "id": "flowering",
+      "name": "Flowering",
+      "startDay": 36,
+      "endDay": 55,
+      "irrigationSensitivity": "high",
+      "timingNote": "Avoid moisture stress at flowering; install bird perches and scout leaves."
+    },
+    {
+      "id": "pod_development",
+      "name": "Pod Initiation & Seed Filling",
+      "startDay": 56,
+      "endDay": 80,
+      "irrigationSensitivity": "high",
+      "timingNote": "Keep root-zone moisture moderate during pod filling while preventing waterlogging."
+    },
+    {
+      "id": "maturity_harvest",
+      "name": "Pod Maturity & Harvest",
+      "startDay": 81,
+      "endDay": 100,
+      "irrigationSensitivity": "low",
+      "timingNote": "Harvest timely at 85–90% yellow-brown pods and review the rain forecast before threshing."
+    }
+  ]
+}

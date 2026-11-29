@@ -1,0 +1,57 @@
+{
+  "crop": "maize",
+  "version": "1.0.0",
+  "validatedBy": "Validated by: [Agronomy Expert Placeholder — Pending local ICAR/MPKV verification]",
+  "thresholds": {
+    "drySoilThreshold": 0.38,
+    "wetSoilThreshold": 0.64,
+    "rainSkipMm48h": 10,
+    "rainSkipProbPct": 55,
+    "sprayMaxWindKmh": 14,
+    "sprayMaxRainProbPct": 35,
+    "heavyRainAlertMm": 35,
+    "heavyRainWatchMm": 20
+  },
+  "stages": [
+    {
+      "id": "germination",
+      "name": "Germination & Emergence",
+      "startDay": 0,
+      "endDay": 12,
+      "irrigationSensitivity": "high",
+      "timingNote": "Keep furrows well-drained because maize seedlings cannot tolerate standing water; inspect whorls early."
+    },
+    {
+      "id": "knee_high",
+      "name": "Knee-High Vegetative",
+      "startDay": 13,
+      "endDay": 35,
+      "irrigationSensitivity": "medium",
+      "timingNote": "Complete weeding and light earthing up around stems for drainage and support."
+    },
+    {
+      "id": "tasseling_silking",
+      "name": "Tasseling & Silking",
+      "startDay": 36,
+      "endDay": 62,
+      "irrigationSensitivity": "high",
+      "timingNote": "Tasseling and silking are peak water-sensitive stages; avoid daytime sprays during morning pollination."
+    },
+    {
+      "id": "cob_grain_filling",
+      "name": "Cob Development & Grain Filling",
+      "startDay": 63,
+      "endDay": 88,
+      "irrigationSensitivity": "high",
+      "timingNote": "Maintain steady root-zone moisture for plump kernels without flooding furrows."
+    },
+    {
+      "id": "maturity_harvest",
+      "name": "Physiological Maturity & Harvest",
+      "startDay": 89,
+      "endDay": 105,
+      "irrigationSensitivity": "low",
+      "timingNote": "Withhold irrigation once cob husks dry; harvest and dry cobs in clear weather."
+    }
+  ]
+}

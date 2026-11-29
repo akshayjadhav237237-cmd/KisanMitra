@@ -1,0 +1,43 @@
+services:
+  # Option A (Recommended split deploy: Vercel frontend + Render API backend)
+  - type: web
+    name: kisanmitra-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: CORS_ORIGIN
+        sync: false
+      - key: SERVE_CLIENT
+        value: "false"
+
+  # Option B (Single-service full-stack Render deploy — uncomment to deploy both UI + API in one service)
+  # - type: web
+  #   name: kisanmitra-fullstack
+  #   runtime: node
+  #   plan: free
+  #   buildCommand: npm run install:all && npm run build
+  #   startCommand: SERVE_CLIENT=true NODE_ENV=production node server/index.js
+  #   healthCheckPath: /api/health
+  #   envVars:
+  #     - key: NODE_ENV
+  #       value: production
+  #     - key: PORT
+  #       value: "10000"
+  #     - key: SERVE_CLIENT
+  #       value: "true"
+  #     - key: GEMINI_API_KEY
+  #       sync: false
+  #     - key: GEMINI_MODEL
+  #       value: gemini-3.8-flash

@@ -1,0 +1,57 @@
+{
+  "crop": "onion",
+  "version": "1.0.0",
+  "validatedBy": "Validated by: [Agronomy Expert Placeholder — Pending local ICAR/MPKV verification]",
+  "thresholds": {
+    "drySoilThreshold": 0.42,
+    "wetSoilThreshold": 0.65,
+    "rainSkipMm48h": 8,
+    "rainSkipProbPct": 55,
+    "sprayMaxWindKmh": 12,
+    "sprayMaxRainProbPct": 35,
+    "heavyRainAlertMm": 30,
+    "heavyRainWatchMm": 15
+  },
+  "stages": [
+    {
+      "id": "establishment",
+      "name": "Establishment & Early Leaf Growth",
+      "startDay": 0,
+      "endDay": 20,
+      "irrigationSensitivity": "high",
+      "timingNote": "Keep shallow surface soil lightly moist without flooding so shallow onion roots establish evenly."
+    },
+    {
+      "id": "vegetative",
+      "name": "Active Vegetative Leaf Growth",
+      "startDay": 21,
+      "endDay": 50,
+      "irrigationSensitivity": "high",
+      "timingNote": "Maintain steady light moisture for leaf growth, perform shallow weeding, and watch for thrips or purple blotch."
+    },
+    {
+      "id": "bulb_initiation",
+      "name": "Bulb Initiation",
+      "startDay": 51,
+      "endDay": 78,
+      "irrigationSensitivity": "high",
+      "timingNote": "Keep regular light irrigation intervals; avoid sudden dry-then-heavy irrigation swings that split bulbs."
+    },
+    {
+      "id": "bulb_development",
+      "name": "Bulb Enlargement",
+      "startDay": 79,
+      "endDay": 102,
+      "irrigationSensitivity": "medium",
+      "timingNote": "Gradually widen irrigation gaps as bulbs size up and drain unseasonal rain immediately."
+    },
+    {
+      "id": "neck_fall_harvest",
+      "name": "Neck Fall, Curing & Harvest",
+      "startDay": 103,
+      "endDay": 120,
+      "irrigationSensitivity": "low",
+      "timingNote": "Stop irrigation 12–15 days before lifting once ~50% necks fall; cure bulbs under shade protected from rain."
+    }
+  ]
+}
