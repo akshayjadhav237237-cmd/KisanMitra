@@ -1,23 +1,23 @@
 # KisanMitra
 
-**KisanMitra** is a multilingual, mobile-first, low-bandwidth Progressive Web App (PWA) designed for Indian smallholder farmers (**PS03 — Localized Farm Decision Support**). It brings together hyper-local 7-day weather forecasts, satellite root-zone soil moisture, stage-aware crop rules for 8 Indian crops, preliminary crop photo triage, voice Q&A in **English, Hindi (हिन्दी), and Marathi (मराठी)**, offline persistence, and strict Responsible Design safeguards.
+I built **KisanMitra** for small farmers in India as part of **PS03 — Localized Farm Decision Support**. Pick a crop and sowing date to see how the seven-day forecast and satellite soil moisture readings fit your crop’s growth stage. The app covers eight crops, saves data offline and accepts voice questions in **English, Hindi (हिन्दी) and Marathi (मराठी)**.
 
 ---
 
 ## Key Capabilities & PS03 Alignment
 
-- **Localized Onboarding Without Accounts**: Choose language (`en`, `hi`, `mr`), auto-detect GPS or pick from 25 Indian agricultural districts (default: **Dhule, Maharashtra**), select primary crop & sowing date, and review plain-language local-storage consent.
+- **Getting started**: Pick a language (`en`, `hi`, `mr`) and use GPS or choose one of 25 districts. The default is **Dhule, Maharashtra**. Add your crop and sowing date, then review what the app saves locally. You don’t need an account.
 - **Weather & Satellite Soil Moisture Dashboard**:
   - **Open-Meteo 7-Day Forecast**: Rainfall (mm & %), min/max temperature, wind speed, humidity, and a transparent deterministic confidence badge (`high` / `medium` / `low`).
   - **NASA POWER AG Soil Wetness (`GWETTOP`, `GWETROOT`)**: Surface and root-zone wetness indices (`dry` / `moderate` / `wet`), drying/stable/wetting trend, and explicit satellite processing-lag disclosure (`lagDays` + `lagNote`).
 - **Stage-Specific Crop Advisories (8 Crops)**:
   - Supports **Cotton, Soybean, Wheat, Maize, Bajra, Onion, Jowar, and Gram** via deterministic agronomic rule files (`/server/rules/<crop>.json`).
   - Optionally uses Google Gemini (`@google/genai` Interactions API) on the server to rewrite deterministic rule decisions into natural, spoken-friendly language without altering agronomic decisions or inventing numbers.
-- **Voice & Text Q&A (`en-IN`, `hi-IN`, `mr-IN`)**: Tap-to-speak Web Speech API (`SpeechRecognition` + `speechSynthesis`) with automatic text-input fallback on unsupported browsers.
-- **Preliminary Crop Photo Check**: Client-side Canvas compression (`<= 1024px`, JPEG `0.75`) for rural low-bandwidth uploads, returning preliminary possible issues with confidence scores, safe general hygiene steps, and mandatory expert referral.
-- **Crop Calendar & Field Reminders**: Editable stage timelines across all 8 crops with Browser Notification API + persistent in-app reminder fallback.
-- **Offline-First & Shareable**: Custom Service Worker (`/public/sw.js`) + IndexedDB (`kisanmitra-db` across 8 object stores) + one-tap WhatsApp / Web Share formatted advisory summaries.
-- **3 Built-in Demo Profiles**: Instant offline/cached exploration via the header **Demo** toggle for **Dhule Cotton (Day 48)**, **Nashik Onion (Day 38)**, and **Latur Soybean (Day 55)**.
+- **Voice and text (`en-IN`, `hi-IN`, `mr-IN`)**: Tap to ask a question. The Web Speech API handles speech input and readouts (`SpeechRecognition` + `speechSynthesis`). You can type if your browser doesn’t support voice.
+- **Crop photos**: To keep uploads small, the browser compresses photos with Canvas (`<= 1024px`, JPEG `0.75`). The result lists possible issues, confidence scores and basic hygiene steps. Check with a local expert before acting on it.
+- **Crop calendar**: Adjust growth stages for any of the eight crops. Reminders stay in the app if browser notifications aren’t available.
+- **Offline access and sharing**: A service worker (`/public/sw.js`) and IndexedDB (`kisanmitra-db`, eight object stores) keep data available offline. Share a summary through WhatsApp or Web Share.
+- **Try an example**: Use the **Demo** switch to explore **Dhule Cotton (Day 48)**, **Nashik Onion (Day 38)** or **Latur Soybean (Day 55)** offline with cached data.
 
 ---
 
