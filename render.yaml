@@ -28,26 +28,33 @@ services:
       - key: VOQALIZE_VOICE
         value: aurivox-1/aditya
 
-  # Optional: Persistent Python Voqalize Cortex voice brain (Developers Assemble hackathon)
-  # - type: web
-  #   name: kisanmitra-voice-brain
-  #   runtime: docker
-  #   plan: free
-  #   rootDir: voice-brain
-  #   dockerfilePath: ./Dockerfile
-  #   envVars:
-  #     - key: BRAIN_MODE
-  #       value: cortex
-  #     - key: VOQALIZE_CORTEX_URL
-  #       value: wss://cortex.prod.voqalize.com/agent
-  #     - key: VOQALIZE_AGENT_SECRET
-  #       sync: false
-  #     - key: VOQALIZE_AGENT_ID
-  #       sync: false
-  #     - key: VOQALIZE_VOICE
-  #       value: aurivox-1/aditya
-  #     - key: KISANMITRA_API_BASE_URL
-  #       sync: false
+  # Optional: Python Voqalize Cortex voice brain (Developers Assemble hackathon)
+  # NOTE: Render Free Web Service requires no credit card and serves /health + outbound Cortex
+  # in hybrid mode, BUT spins down after 15 minutes without inbound HTTP/WS traffic (~50s wake-up).
+  # It is NOT guaranteed always-on. For true 24/7 uptime, use a paid always-on instance ($7+/mo)
+  # or an always-free VM (e.g., Oracle Cloud Always Free ARM, which requires card verification).
+  - type: web
+    name: kisanmitra-voice-brain
+    runtime: docker
+    plan: free
+    rootDir: voice-brain
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: BRAIN_MODE
+        value: hybrid
+      - key: PORT
+        value: "10000"
+      - key: VOQALIZE_CORTEX_URL
+        value: wss://cortex.prod.voqalize.com/agent
+      - key: VOQALIZE_AGENT_SECRET
+        sync: false
+      - key: VOQALIZE_AGENT_ID
+        sync: false
+      - key: VOQALIZE_VOICE
+        value: aurivox-1/aditya
+      - key: KISANMITRA_API_BASE_URL
+        value: https://kisanmitra-coral.vercel.app
 
   # Option B (Single-service full-stack Render deploy — uncomment to deploy both UI + API in one service)
   # - type: web

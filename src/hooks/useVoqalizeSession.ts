@@ -289,6 +289,10 @@ export function useVoqalizeSession() {
           setErrorMessage(msg);
           if (code === 'voqalize_not_configured' || res.status === 503) {
             setStatus('not_configured');
+          } else if (code === 'voice_rate_limited' || code === 'voice_daily_limit_reached' || res.status === 429) {
+            setStatus('unavailable');
+          } else if (code === 'origin_not_allowed' || res.status === 403) {
+            setStatus('error');
           } else if (code === 'signup_credits_unclaimed') {
             setErrorMessage(
               'Voqalize workspace credits have not been claimed yet. Claim the free signup credits in the Voqalize console Credits page, or continue with offline/text Q&A.',

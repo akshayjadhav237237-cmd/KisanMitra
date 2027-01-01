@@ -1,5 +1,5 @@
 /**
- * Voqalize server-side helper service.
+ * Voqalize server-side helper service with abuse protection and free-credit guards.
  *
  * Security rules:
  * - VOQALIZE_SECRET_KEY (sk_*) and VOQALIZE_AGENT_ID live strictly on the server.
@@ -13,8 +13,149 @@ const CATALOG_CACHE_TTL_MS = 60_000;
 const TARGET_LANGUAGES = ['en', 'hi', 'mr'];
 const DEFAULT_VOICE = 'aurivox-1/aditya';
 
+// Free-credit protection defaults (in-memory per server/serverless instance).
+// NOTE: On serverless platforms like Vercel, in-memory counters are best-effort
+// per warm instance; pair with Voqalize console workspace limits for hard caps.
+const DEFAULT_RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const DEFAULT_RATE_LIMIT_MAX_PER_IP = 4;
+const DEFAULT_DAILY_SESSION_CAP = 20;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const MAX_DEMO_PAYLOAD_BYTES = 16 * 1024; // 16 KiB cap on client-supplied demo payloads
+
+const ipBuckets = new Map();
+let globalSessionTimestamps = [];
+
 let cachedCatalog = null;
 let cachedCatalogAt = 0;
+
+function readPositiveIntEnv(name, fallback) {
+  const raw = process.env[name];
+  if (typeof raw !== 'string' || !raw.trim()) return fallback;
+  const parsed = Number(raw.trim());
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
+}
+
+export function getRateLimitConfig() {
+  return {
+    windowMs: readPositiveIntEnv('VOICE_RATE_LIMIT_WINDOW_MS', DEFAULT_RATE_LIMIT_WINDOW_MS),
+    maxPerIp: readPositiveIntEnv('VOICE_RATE_LIMIT_MAX_PER_IP', DEFAULT_RATE_LIMIT_MAX_PER_IP),
+    dailyCap: readPositiveIntEnv('VOICE_MAX_SESSIONS_PER_DAY', DEFAULT_DAILY_SESSION_CAP),
+  };
+}
+
+/**
+ * Checks per-IP rate limit and global rolling 24h cap before minting a Voqalize session.
+ * Returns `{ allowed: true }` or `{ allowed: false, code, message, retryAfterSec }`.
+ */
+export function checkSessionQuota(clientKey, now = Date.now()) {
+  const { windowMs, maxPerIp, dailyCap } = getRateLimitConfig();
+
+  // Prune global 24h rolling window
+  globalSessionTimestamps = globalSessionTimestamps.filter((ts) => now - ts < DAY_MS);
+  if (globalSessionTimestamps.length >= dailyCap) {
+    const oldest = globalSessionTimestamps[0];
+    const retryAfterSec = Math.max(60, Math.ceil((oldest + DAY_MS - now) / 1000));
+    return {
+      allowed: false,
+      code: 'voice_daily_limit_reached',
+      message: `Daily demo session limit (${dailyCap}) reached to protect free Voqalize credits. Please use offline/browser voice or try again later.`,
+      retryAfterSec,
+    };
+  }
+
+  // Prune per-IP window
+  const key = String(clientKey || 'unknown').slice(0, 128);
+  const existing = (ipBuckets.get(key) || []).filter((ts) => now - ts < windowMs);
+  if (existing.length >= maxPerIp) {
+    const oldest = existing[0];
+    const retryAfterSec = Math.max(10, Math.ceil((oldest + windowMs - now) / 1000));
+    ipBuckets.set(key, existing);
+    return {
+      allowed: false,
+      code: 'voice_rate_limited',
+      message: `Too many voice calls started recently (limit: ${maxPerIp} per ${Math.round(windowMs / 60000)} min). Please wait before retrying or use text/offline Q&A.`,
+      retryAfterSec,
+    };
+  }
+
+  // Bound map size to prevent memory abuse
+  if (ipBuckets.size > 1000) {
+    for (const [k, list] of ipBuckets.entries()) {
+      const fresh = list.filter((ts) => now - ts < windowMs);
+      if (fresh.length === 0) {
+        ipBuckets.delete(k);
+      } else {
+        ipBuckets.set(k, fresh);
+      }
+    }
+  }
+
+  return { allowed: true };
+}
+
+export function recordSessionStarted(clientKey, now = Date.now()) {
+  const { windowMs } = getRateLimitConfig();
+  const key = String(clientKey || 'unknown').slice(0, 128);
+  const existing = (ipBuckets.get(key) || []).filter((ts) => now - ts < windowMs);
+  existing.push(now);
+  ipBuckets.set(key, existing);
+  globalSessionTimestamps.push(now);
+}
+
+/** Test helper to reset in-memory counters cleanly. */
+export function __resetRateLimitStateForTests() {
+  ipBuckets.clear();
+  globalSessionTimestamps = [];
+}
+
+export function isOriginAllowedForVoiceStart(origin, hostHeader) {
+  // Non-browser curl/internal health calls or same-origin requests without Origin header
+  if (!origin) return true;
+
+  let originUrl;
+  try {
+    originUrl = new URL(origin);
+  } catch {
+    return false;
+  }
+
+  // Allow localhost dev origins
+  if (originUrl.hostname === 'localhost' || originUrl.hostname === '127.0.0.1') {
+    return true;
+  }
+
+  // Always allow same-host origin
+  if (hostHeader) {
+    const cleanHost = String(hostHeader).split(',')[0].trim().toLowerCase();
+    if (originUrl.host.toLowerCase() === cleanHost) {
+      return true;
+    }
+  }
+
+  // Check explicit allowlist in VOICE_ALLOWED_ORIGINS or CORS_ORIGIN
+  const rawList = [
+    process.env.VOICE_ALLOWED_ORIGINS || '',
+    process.env.CORS_ORIGIN || '',
+  ]
+    .join(',')
+    .split(',')
+    .map((s) => s.trim().replace(/\/+$/, '').toLowerCase())
+    .filter((s) => s && s !== '*');
+
+  if (rawList.includes(origin.replace(/\/+$/, '').toLowerCase())) {
+    return true;
+  }
+
+  // If no explicit allowlist is configured, allow official Vercel deployment origin matching VERCEL_URL
+  if (process.env.VERCEL_URL) {
+    const vHost = process.env.VERCEL_URL.trim().toLowerCase();
+    if (originUrl.host.toLowerCase() === vHost) {
+      return true;
+    }
+  }
+
+  return rawList.length === 0 && !process.env.VERCEL;
+}
 
 export function getVoqalizeConfig() {
   const secretKey =
@@ -40,6 +181,7 @@ export function getVoqalizeConfig() {
 
 export function getVoqalizePublicStatus() {
   const cfg = getVoqalizeConfig();
+  const limits = getRateLimitConfig();
   return {
     configured: cfg.configured,
     hasSecretKey: cfg.secretKey.length > 0,
@@ -47,6 +189,13 @@ export function getVoqalizePublicStatus() {
     defaultVoice: cfg.defaultVoice,
     supportedLanguages: TARGET_LANGUAGES,
     mode: cfg.configured ? 'voqalize' : 'fallback',
+    protection: {
+      maxPerIpWindow: limits.maxPerIp,
+      windowMinutes: Math.round(limits.windowMs / 60000),
+      dailyCap: limits.dailyCap,
+      recordingEnabled: false,
+      scope: process.env.VERCEL ? 'per-instance-best-effort' : 'process-memory',
+    },
   };
 }
 
@@ -112,6 +261,14 @@ function roundCoord2(value) {
   return Math.round(num * 100) / 100;
 }
 
+function estimateJsonBytes(val) {
+  try {
+    return Buffer.byteLength(JSON.stringify(val ?? null), 'utf8');
+  } catch {
+    return Number.POSITIVE_INFINITY;
+  }
+}
+
 /**
  * Starts a Voqalize voice session via `POST https://signal.voqalize.com/api/v1/sessions.connect`.
  * Relays the exact response JSON and HTTP status back to the caller.
@@ -146,6 +303,25 @@ export async function startVoqalizeSession({
         fallback: 'browser_speech',
       },
     };
+  }
+
+  if (demoMode) {
+    const demoBytes =
+      estimateJsonBytes(demoWeather) +
+      estimateJsonBytes(demoSoil) +
+      estimateJsonBytes(demoAdvisory);
+    if (demoBytes > MAX_DEMO_PAYLOAD_BYTES) {
+      return {
+        status: 413,
+        body: {
+          error: {
+            code: 'demo_payload_too_large',
+            message: 'Demo context payload exceeds maximum allowed size.',
+          },
+          info: 'Demo context was too large. Please retry or use text Q&A.',
+        },
+      };
+    }
   }
 
   const safeLang = TARGET_LANGUAGES.includes(language) ? language : 'en';

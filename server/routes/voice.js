@@ -1,8 +1,11 @@
 import express from 'express';
 import { z } from 'zod';
 import {
+  checkSessionQuota,
   fetchVoqalizeCatalog,
   getVoqalizePublicStatus,
+  isOriginAllowedForVoiceStart,
+  recordSessionStarted,
   startVoqalizeSession,
 } from '../services/voqalizeService.js';
 
@@ -38,7 +41,15 @@ const startSessionSchema = z.object({
   demoAdvisory: z.record(z.unknown()).optional(),
 });
 
-// Safe capability check — never exposes secrets or agent keys.
+function getClientKey(req) {
+  const fwd = req.headers['x-forwarded-for'];
+  if (typeof fwd === 'string' && fwd.trim()) {
+    return fwd.split(',')[0].trim();
+  }
+  return req.ip || req.socket?.remoteAddress || 'unknown';
+}
+
+// Safe capability check — never exposes secrets, agent keys, or user data.
 router.get('/status', (_req, res) => {
   return res.status(200).json(getVoqalizePublicStatus());
 });
@@ -59,7 +70,24 @@ router.get('/catalog', async (_req, res) => {
 });
 
 // Server-side sessions.connect relay using sk_* strictly from process.env.
+// Enforces Origin check, per-IP rate limiting, and rolling 24h free-credit cap.
 router.post('/start', async (req, res) => {
+  const origin = typeof req.headers.origin === 'string' ? req.headers.origin : '';
+  const host = typeof req.headers['x-forwarded-host'] === 'string'
+    ? req.headers['x-forwarded-host']
+    : (typeof req.headers.host === 'string' ? req.headers.host : '');
+
+  if (!isOriginAllowedForVoiceStart(origin, host)) {
+    return res.status(403).json({
+      error: {
+        code: 'origin_not_allowed',
+        message: 'Live voice session requests are only permitted from the official KisanMitra origin.',
+      },
+      info: 'Origin not permitted for live voice calls.',
+      fallback: 'browser_speech',
+    });
+  }
+
   const parsed = startSessionSchema.safeParse(req.body ?? {});
   if (!parsed.success) {
     const firstIssue = parsed.error.issues[0];
@@ -72,8 +100,26 @@ router.post('/start', async (req, res) => {
     });
   }
 
+  const clientKey = getClientKey(req);
+  const quota = checkSessionQuota(clientKey);
+  if (!quota.allowed) {
+    res.set('Retry-After', String(quota.retryAfterSec));
+    return res.status(429).json({
+      error: {
+        code: quota.code,
+        message: quota.message,
+      },
+      info: quota.message,
+      fallback: 'browser_speech',
+    });
+  }
+
   try {
     const result = await startVoqalizeSession(parsed.data);
+    // Count only accepted sessions (or provider attempts returning 2xx) against free-credit quota.
+    if (result.status >= 200 && result.status < 300) {
+      recordSessionStarted(clientKey);
+    }
     return res.status(result.status).json(result.body);
   } catch {
     return res.status(500).json({
