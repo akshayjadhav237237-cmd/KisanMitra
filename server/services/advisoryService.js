@@ -1949,6 +1949,7 @@ export async function generateAdvisory({
   soil,
   language = 'en',
   districtName,
+  deterministicOnly = false,
 }) {
   const normalizedLang = VALID_LANGUAGES.includes(language) ? language : null;
   if (!normalizedLang) {
@@ -1995,7 +1996,7 @@ export async function generateAdvisory({
   let finalContent = deterministic;
   let usedFallback = true;
 
-  if (hasGeminiKey()) {
+  if (!deterministicOnly && hasGeminiKey()) {
     try {
       const { systemInstruction, prompt } = buildRewritePrompts({
         crop,

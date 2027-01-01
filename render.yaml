@@ -21,6 +21,33 @@ services:
         sync: false
       - key: SERVE_CLIENT
         value: "false"
+      - key: VOQALIZE_SECRET_KEY
+        sync: false
+      - key: VOQALIZE_AGENT_ID
+        sync: false
+      - key: VOQALIZE_VOICE
+        value: aurivox-1/aditya
+
+  # Optional: Persistent Python Voqalize Cortex voice brain (Developers Assemble hackathon)
+  # - type: web
+  #   name: kisanmitra-voice-brain
+  #   runtime: docker
+  #   plan: free
+  #   rootDir: voice-brain
+  #   dockerfilePath: ./Dockerfile
+  #   envVars:
+  #     - key: BRAIN_MODE
+  #       value: cortex
+  #     - key: VOQALIZE_CORTEX_URL
+  #       value: wss://cortex.prod.voqalize.com/agent
+  #     - key: VOQALIZE_AGENT_SECRET
+  #       sync: false
+  #     - key: VOQALIZE_AGENT_ID
+  #       sync: false
+  #     - key: VOQALIZE_VOICE
+  #       value: aurivox-1/aditya
+  #     - key: KISANMITRA_API_BASE_URL
+  #       sync: false
 
   # Option B (Single-service full-stack Render deploy — uncomment to deploy both UI + API in one service)
   # - type: web

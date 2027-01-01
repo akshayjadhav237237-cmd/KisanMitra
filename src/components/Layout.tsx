@@ -20,6 +20,7 @@ import { DemoBanner } from './DemoBanner';
 import { InstallPrompt } from './InstallPrompt';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { OfflineBanner } from './OfflineBanner';
+import { VoqalizeVoiceButton } from './VoqalizeVoiceButton';
 
 interface NavTabItem {
   to: string;
@@ -231,6 +232,9 @@ export function Layout({ children }: { children: React.ReactNode }): React.JSX.E
       >
         {children}
       </main>
+
+      {/* Live Voqalize Voice Button (unobtrusive; offline fallback remains in pages) */}
+      {!hideBottomNav && <VoqalizeVoiceButton />}
 
       {/* Sticky Bottom Navigation (5 large >= 48px touch targets) */}
       {!hideBottomNav && (

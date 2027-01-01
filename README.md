@@ -14,6 +14,7 @@
   - Supports **Cotton, Soybean, Wheat, Maize, Bajra, Onion, Jowar, and Gram** via deterministic agronomic rule files (`/server/rules/<crop>.json`).
   - Optionally uses Google Gemini (`@google/genai` Interactions API) on the server to rewrite deterministic rule decisions into natural, spoken-friendly language without altering agronomic decisions or inventing numbers.
 - **Voice & Text Q&A (`en-IN`, `hi-IN`, `mr-IN`)**: Tap-to-speak Web Speech API (`SpeechRecognition` + `speechSynthesis`) with automatic text-input fallback on unsupported browsers.
+- **NEW — Real-Time Live Voice Agent (Voqalize — Developers Assemble Hackathon)**: Self-hosted Python `voqalize-agent-sdk` brain + `@voqalize/client-transport` WebRTC live call UI in **English, Hindi, and Marathi**, grounded strictly in KisanMitra's live Open-Meteo, NASA POWER, and deterministic crop-rule APIs. See the dedicated hackathon section below.
 - **Preliminary Crop Photo Check**: Client-side Canvas compression (`<= 1024px`, JPEG `0.75`) for rural low-bandwidth uploads, returning preliminary possible issues with confidence scores, safe general hygiene steps, and mandatory expert referral.
 - **Crop Calendar & Field Reminders**: Editable stage timelines across all 8 crops with Browser Notification API + persistent in-app reminder fallback.
 - **Offline-First & Shareable**: Custom Service Worker (`/public/sw.js`) + IndexedDB (`kisanmitra-db` across 8 object stores) + one-tap WhatsApp / Web Share formatted advisory summaries.
@@ -156,3 +157,87 @@ Use this script for a live walkthrough (works both online and offline via Demo M
 
 - **`1:48 – 2:00` | Local Impact & One-Tap Data Deletion (`/impact`, `/about`)**
   - Open **Impact (`/impact`)** to show anonymized local self-reported counters + JSON export, and finish on **About (`/about`)** demonstrating **Withdraw Consent & Delete All Data** for full farmer privacy control.
+
+---
+
+## Developers Assemble Hackathon (CommunityX × Voqalize) — Real-Time Voice AI
+
+**Submission Branch:** `feat/voqalize-voice-agent`  
+**Hackathon Due:** January 9, 2027 at 11:30 PM IST  
+**Hackathon Details & Draft Post:** [docs/HACKATHON_SUBMISSION.md](docs/HACKATHON_SUBMISSION.md)
+
+### What Is New vs. Existing KisanMitra Code
+
+| Layer | Existing KisanMitra (Pre-Hackathon) | New for Developers Assemble (Voqalize) |
+|---|---|---|
+| Frontend | React 19 PWA, 8 pages, Demo Mode, IndexedDB, Web Speech fallback (`VoiceAssistant.tsx`) | Floating [VoqalizeVoiceButton.tsx](src/components/VoqalizeVoiceButton.tsx), lazy-loaded [VoqalizeVoiceModal.tsx](src/components/VoqalizeVoiceModal.tsx), [useVoqalizeSession.ts](src/hooks/useVoqalizeSession.ts) (`@pipecat-ai/client-js` + `@voqalize/client-transport@0.6.0`), `/api/voice` excluded from [sw.js](public/sw.js) |
+| Backend API | `/api/weather`, `/api/soil`, `/api/advisory`, `/api/triage`, `/api/ask`, 8 deterministic rule JSONs | [server/routes/voice.js](server/routes/voice.js), [server/services/voqalizeService.js](server/services/voqalizeService.js), opt-in `deterministicOnly` flag in `POST /api/advisory` (default `false`; web UI unchanged), Vercel Services config in [vercel.json](vercel.json) |
+| Voice Brain | None (previously browser Web Speech API only) | Self-hosted Python brain (`voice-brain/`) using pinned `voqalize-agent-sdk==0.19.0`, dual-mode (`cortex` relay / `inbound` FastAPI WSS), [Dockerfile](voice-brain/Dockerfile), conformance test suite ([test_kisanmitra_brain.py](voice-brain/tests/test_kisanmitra_brain.py)) |
+
+### Voqalize Architecture
+
+```text
+Browser (React PWA + @voqalize/client-transport@0.6.0)
+  ├── POST /api/voice/start  ──▶  Express / Vercel Backend (holds VOQALIZE_SECRET_KEY)
+  │                                  └── POST https://signal.voqalize.com/api/v1/sessions.connect
+  │                                      (config: tts.voice, tts.language, stt.languageTag, record: false)
+  └── WebRTC audio + RTVI data channel  ◀──▶  Voqalize Runtime
+                                                   └── Cortex Relay (wss://cortex.prod.voqalize.com/agent)
+                                                         └── Python KisanMitraBrain (voqalize-agent-sdk==0.19.0)
+                                                               ├── GET /api/weather (Open-Meteo)
+                                                               ├── GET /api/soil (NASA POWER + lagDays)
+                                                               ├── POST /api/advisory (deterministicOnly: true)
+                                                               └── ui-command: show_advisory_card / show_data_notice / show_followup_prompt
+```
+
+### Live Catalog Verification (`en`, `hi`, `mr`)
+Verified directly against `GET https://app.voqalize.com/api/v1/catalog.get` on January 1, 2027:
+- **STT Languages confirmed (`stt: true`):** `en` (English), `hi` (Hindi), `mr` (Marathi)
+- **Voices supporting all 3 locales:** 9 `aurivox-1/*` voices (default: `aurivox-1/aditya`)
+- **Note on SDK runtime:** `@voqalize/agent-sdk@0.1.0` requires Node `>=26.15.1` (local Node is `v24.13.1`), so the self-hosted brain runs on `voqalize-agent-sdk==0.19.0` with Python `3.13`.
+
+### Local Setup for Voqalize Voice Brain
+
+1. **Install Python dependencies (via `uv`):**
+   ```bash
+   cd voice-brain
+   uv venv --python 3.13
+   uv pip install -r requirements.txt
+   cp .env.example .env
+   ```
+2. **Configure server secrets (never commit `.env`):**
+   - `server/.env`: `VOQALIZE_SECRET_KEY=sk_...`, `VOQALIZE_AGENT_ID=...`, `VOQALIZE_VOICE=aurivox-1/aditya`
+   - `voice-brain/.env`: `VOQALIZE_CORTEX_URL=wss://cortex.prod.voqalize.com/agent`, `VOQALIZE_AGENT_SECRET=sk_...`, `KISANMITRA_API_BASE_URL=http://localhost:3001`
+3. **Run all 3 services locally:**
+   - Express API: `npm run dev:server` (`http://localhost:3001`)
+   - Vite client: `npm run dev:client` (`http://localhost:5173`)
+   - Python Voqalize brain (Cortex):
+     ```bash
+     cd voice-brain && PYTHONPATH=. .venv/Scripts/python -m kisanmitra_brain.server --mode cortex
+     ```
+4. **Run Voqalize conformance & scenario tests:**
+   ```bash
+   cd voice-brain && PYTHONPATH=. .venv/Scripts/pytest -v tests/test_kisanmitra_brain.py
+   ```
+
+### Live Test Results & Verified Metrics (Jan 1, 2027)
+- **Python `voqalize.conformance` + scenario suite (`6 passed in 48.86s`):** official wire conformance suite, Marathi Dhule cotton irrigation + `"का?"` follow-up, barge-in heard-truth (`on_finalize`), missing-context follow-up, provider-unavailable (no invented readings), pest/pesticide safety refusal, demo labeling, mid-call language switch (`language_switched`), and bad-token JWT rejection.
+- **Live local Express API + real Open-Meteo + real NASA POWER:** `POST /api/advisory` with `deterministicOnly: true` returned in **`58 ms`** (down from `30,407 ms` when an unreachable/slow LLM rewrite timed out twice).
+- **Real end-to-end Voqalize WebRTC session (`14f870f6-0cc9-4220-a98b-a5ac53f20f5e`):**
+  - Agent verified via Voqalize MCP (`stage: "embedded"`, `brain_verified_at` set, `getting_started.done: true`).
+  - Official `get_call_record` results:
+    - Turn 1 (Marathi greeting): `outcome: "spoken"`, `streaming_ms: 29.2 ms`
+    - Turn 2 (`"उद्या कापसाला पाणी द्यावे का?"`): `show_advisory_card` action at **`41.2 ms`**, speech start **`71.7 ms`**, TTS first audio byte (`UnitTTFA`) **`302.3 ms`**, `outcome: "spoken"`
+    - Turn 3 (`"का?"`): action at **`33.6 ms`**, speech start **`68.6 ms`**, TTS first audio byte (`UnitTTFA`) **`256.0 ms`**, `outcome: "spoken"`
+- **Frontend build checks:** `npm run typecheck`, `npm run lint`, and `npm run build` all exited `0` (lazy-loaded `VoqalizeVoiceModal` chunk: `74.66 kB` gzip; initial bundle: `102.40 kB` gzip).
+
+### Known Limitations & Honest Disclosure
+1. **Live WebRTC test input:** End-to-end verification in the headless browser drove the real Voqalize WebRTC session using `client.sendText(...)` (and verified real `aurivox-1/aditya` Marathi TTS synthesis metrics via `get_call_record`). Live human microphone STT accuracy in noisy outdoor field conditions should also be tested directly from a phone/desktop mic before final judging.
+2. **Python brain hosting:** The Vercel deployment serves both the React frontend and Express `/api/*` backend (including server-side `sessions.connect`). The self-hosted Python `voice-brain` connects outbound over Cortex (`wss://cortex.prod.voqalize.com/agent`); for 24/7 availability independent of a developer laptop, deploy `voice-brain/Dockerfile` to a persistent container host (e.g., Render, Railway, or Fly.io) using the config stub in [render.yaml](render.yaml).
+3. **Optional Gemini rewrite latency:** With `GEMINI_API_KEY` set in an environment where Gemini calls time out or throttle, `/api/advisory` falls back deterministically after retrying (~30 s). The voice brain passes `deterministicOnly: true` (~58 ms) to avoid stalling live calls.
+4. **Agronomy validation:** Crop rule JSONs remain explicitly marked as draft heuristics pending local ICAR/MPKV agronomy officer sign-off. Always confirm major decisions with KVK / Kisan Call Centre (`1800-180-1551`).
+5. **Transient WebRTC mic-health alert:** During initial WebRTC negotiation in headless Chromium, a transient mic-permission alert briefly appeared before stabilizing on `BotReady`; `useVoqalizeSession.ts` now clears transient alerts once `BotReady`/`BotStartedSpeaking` fires and only surfaces `mic_denied` for genuine `permission-denied`/`blocked` states.
+
+### Public Deployment
+- **Live Vercel URL:** https://kisanmitra-coral.vercel.app (frontend + same-origin Express API via Vercel Services; `VOQALIZE_SECRET_KEY`, `VOQALIZE_AGENT_ID`, and `VOQALIZE_VOICE` stored as encrypted Vercel Secrets)
+- **Voqalize Playground (`test_url`):** https://app.voqalize.com/agents/06b37eb4-c947-71f3-8000-d015a9844d39/playground?o=06b37eb4-50fc-7544-8000-bbbc61cd689f

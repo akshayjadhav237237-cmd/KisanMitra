@@ -104,6 +104,7 @@ const advisoryRequestSchema = z.object({
     }),
   }),
   districtName: z.string().trim().max(120).optional().nullable(),
+  deterministicOnly: z.boolean().optional().default(false),
 });
 
 router.post('/', async (req, res) => {
@@ -130,6 +131,7 @@ router.post('/', async (req, res) => {
       soil: parsed.data.soil,
       language: parsed.data.language,
       districtName: parsed.data.districtName || undefined,
+      deterministicOnly: parsed.data.deterministicOnly === true,
     });
     return res.status(200).json(advisory);
   } catch (err) {

@@ -8,6 +8,7 @@ import advisoryRouter from './routes/advisory.js';
 import askRouter from './routes/ask.js';
 import soilRouter from './routes/soil.js';
 import triageRouter from './routes/triage.js';
+import voiceRouter from './routes/voice.js';
 import weatherRouter from './routes/weather.js';
 import {
   getGeminiModel,
@@ -72,11 +73,13 @@ app.use('/api/soil', soilRouter);
 app.use('/api/advisory', advisoryRouter);
 app.use('/api/triage', triageRouter);
 app.use('/api/ask', askRouter);
+app.use('/api/voice', voiceRouter);
 
 // Single-service production option: serve built Vite client from ../dist
 const distDir = path.resolve(__dirname, '..', 'dist');
 const shouldServeClient =
-  process.env.SERVE_CLIENT === 'true' || process.env.NODE_ENV === 'production';
+  !process.env.VERCEL &&
+  (process.env.SERVE_CLIENT === 'true' || process.env.NODE_ENV === 'production');
 
 if (shouldServeClient && fs.existsSync(distDir)) {
   app.use(express.static(distDir));
@@ -101,7 +104,16 @@ app.use((err, _req, res, _next) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`KisanMitra API server listening on http://localhost:${PORT}`);
-  void verifyGeminiStartup();
-});
+export { app };
+export default app;
+
+const isDirectExecution =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === path.resolve(__filename);
+
+if (isDirectExecution && !process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`KisanMitra API server listening on http://localhost:${PORT}`);
+    void verifyGeminiStartup();
+  });
+}

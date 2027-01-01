@@ -11,3 +11,14 @@ server/.env.*
 .DS_Store
 coverage/
 docs/screenshots/*.tmp
+voice-brain/.venv/
+voice-brain/.env
+voice-brain/.env.*
+!voice-brain/.env.example
+voice-brain/.pytest_cache/
+**/__pycache__/
+*.pyc
+.vercel/
+
+.vercel
+.env*

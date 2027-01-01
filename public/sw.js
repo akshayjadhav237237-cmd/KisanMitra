@@ -159,12 +159,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Never cache POST/PUT/DELETE mutations or AI mutation endpoints
+  // Never cache POST/PUT/DELETE mutations, AI mutation endpoints, or live voice sessions
   if (
     request.method !== 'GET' ||
     url.pathname.startsWith('/api/triage') ||
     url.pathname.startsWith('/api/ask') ||
-    url.pathname.startsWith('/api/advisory')
+    url.pathname.startsWith('/api/advisory') ||
+    url.pathname.startsWith('/api/voice')
   ) {
     return;
   }
