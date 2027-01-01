@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { beforeEach, describe, it } from 'node:test';
 import {
   __resetRateLimitStateForTests,
+  checkRemoteBrainHealth,
   checkSessionQuota,
   getVoqalizePublicStatus,
   isOriginAllowedForVoiceStart,
@@ -107,5 +108,12 @@ describe('voqalizeService abuse protection & security guards', () => {
     });
     assert.equal(res.status, 413);
     assert.equal(res.body.error.code, 'demo_payload_too_large');
+  });
+
+  it('returns unmonitored brain health when VOQALIZE_BRAIN_HEALTH_URL is unset', async () => {
+    delete process.env.VOQALIZE_BRAIN_HEALTH_URL;
+    const health = await checkRemoteBrainHealth();
+    assert.equal(health.configured, false);
+    assert.equal(health.state, 'unmonitored');
   });
 });

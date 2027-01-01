@@ -1,6 +1,7 @@
 import express from 'express';
 import { z } from 'zod';
 import {
+  checkRemoteBrainHealth,
   checkSessionQuota,
   fetchVoqalizeCatalog,
   getVoqalizePublicStatus,
@@ -67,6 +68,35 @@ router.get('/catalog', async (_req, res) => {
       },
     });
   }
+});
+
+// On-demand remote voice brain health check (no background keep-alive pings).
+router.get('/brain-health', async (_req, res) => {
+  const health = await checkRemoteBrainHealth({ timeoutMs: 8000 });
+  const httpStatus = health.state === 'unreachable' ? 503 : 200;
+  return res.status(httpStatus).json(health);
+});
+
+// Legitimate user-triggered wake-up ping before starting a Voqalize call.
+// Origin-checked so third-party sites cannot abuse wake requests.
+router.post('/wake', async (req, res) => {
+  const origin = typeof req.headers.origin === 'string' ? req.headers.origin : '';
+  const host = typeof req.headers['x-forwarded-host'] === 'string'
+    ? req.headers['x-forwarded-host']
+    : (typeof req.headers.host === 'string' ? req.headers.host : '');
+
+  if (!isOriginAllowedForVoiceStart(origin, host)) {
+    return res.status(403).json({
+      error: {
+        code: 'origin_not_allowed',
+        message: 'Wake requests are only permitted from the official KisanMitra origin.',
+      },
+    });
+  }
+
+  const health = await checkRemoteBrainHealth({ timeoutMs: 15_000 });
+  const httpStatus = health.state === 'unreachable' ? 503 : 200;
+  return res.status(httpStatus).json(health);
 });
 
 // Server-side sessions.connect relay using sk_* strictly from process.env.

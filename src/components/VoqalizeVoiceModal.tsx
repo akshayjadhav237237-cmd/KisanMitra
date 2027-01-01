@@ -33,6 +33,7 @@ const COPY: Record<
     language: string;
     statusIdle: string;
     statusChecking: string;
+    statusWarming: string;
     statusConnecting: string;
     statusListening: string;
     statusSpeaking: string;
@@ -41,6 +42,8 @@ const COPY: Record<
     statusNotConfigured: string;
     statusUnavailable: string;
     statusError: string;
+    cancel: string;
+    coldStartHint: string;
     fallbackHint: string;
     typePlaceholder: string;
     send: string;
@@ -64,6 +67,7 @@ const COPY: Record<
     language: 'Language',
     statusIdle: 'Ready to connect',
     statusChecking: 'Checking microphone...',
+    statusWarming: 'Waking up voice brain...',
     statusConnecting: 'Connecting to Voqalize...',
     statusListening: 'Listening — speak naturally or interrupt anytime',
     statusSpeaking: 'Speaking — you can interrupt anytime',
@@ -72,6 +76,8 @@ const COPY: Record<
     statusNotConfigured: 'Live voice not configured on server',
     statusUnavailable: 'Voice provider unavailable',
     statusError: 'Connection error',
+    cancel: 'Cancel',
+    coldStartHint: 'Free hosting sleeps after 15 min idle (~30-60s wake-up). Offline/text Q&A stays instant.',
     fallbackHint: 'Your existing offline Voice & Text Q&A remains available below on Home and Advisory.',
     typePlaceholder: 'Type a follow-up in this call...',
     send: 'Send',
@@ -94,6 +100,7 @@ const COPY: Record<
     language: 'भाषा',
     statusIdle: 'कनेक्ट करने के लिए तैयार',
     statusChecking: 'माइक्रोफ़ोन जाँच रहे हैं...',
+    statusWarming: 'वॉइस ब्रेन चालू हो रहा है...',
     statusConnecting: 'Voqalize से जुड़ रहे हैं...',
     statusListening: 'सुन रहे हैं — कभी भी बोलें या बीच में रोकें',
     statusSpeaking: 'बोल रहे हैं — आप कभी भी बीच में बोल सकते हैं',
@@ -102,6 +109,8 @@ const COPY: Record<
     statusNotConfigured: 'सर्वर पर लाइव वॉइस कॉन्फ़िगर नहीं है',
     statusUnavailable: 'वॉइस सेवा अभी उपलब्ध नहीं है',
     statusError: 'कनेक्शन में समस्या',
+    cancel: 'रद्द करें',
+    coldStartHint: 'मुफ़्त होस्टिंग 15 मिनट निष्क्रिय रहने पर सो जाती है (~30-60 सेकंड लग सकते हैं)। ऑफ़लाइन/टेक्स्ट Q&A तुरंत उपलब्ध है।',
     fallbackHint: 'होम और सलाह पेज पर आपका ऑफ़लाइन वॉइस और टेक्स्ट सवाल-जवाब पहले की तरह चालू है।',
     typePlaceholder: 'इस कॉल में लिखकर सवाल पूछें...',
     send: 'भेजें',
@@ -124,6 +133,7 @@ const COPY: Record<
     language: 'भाषा',
     statusIdle: 'जोडण्यासाठी तयार',
     statusChecking: 'मायक्रोफोन तपासत आहे...',
+    statusWarming: 'व्हॉइस ब्रेन सुरू होत आहे...',
     statusConnecting: 'Voqalize शी जोडत आहे...',
     statusListening: 'ऐकत आहे — मोकळेपणाने बोला किंवा मध्येच थांबवा',
     statusSpeaking: 'बोलत आहे — तुम्ही मध्येच प्रश्न विचारू शकता',
@@ -132,6 +142,8 @@ const COPY: Record<
     statusNotConfigured: 'सर्व्हरवर लाइव्ह व्हॉइस सुरू नाही',
     statusUnavailable: 'व्हॉइस सेवा सध्या अनुपलब्ध',
     statusError: 'जोडणीत त्रुटी',
+    cancel: 'रद्द करा',
+    coldStartHint: 'मोफत होस्टिंग १५ मिनिटांनी विश्रांती घेते (~३०-६० सेकंद लागू शकतात). ऑफलाइन/लिखित प्रश्नोत्तर लगेच सुरू आहे.',
     fallbackHint: 'होम व सल्ला पानावरील तुमचे ऑफलाइन व्हॉइस व लिखित प्रश्नोत्तर नेहमीप्रमाणे चालू आहे.',
     typePlaceholder: 'या कॉलमध्ये पुढील प्रश्न लिहा...',
     send: 'पाठवा',
@@ -164,6 +176,9 @@ export function VoqalizeVoiceModal({ onClose }: VoqalizeVoiceModalProps): ReactE
     muted,
     botReady,
     errorMessage,
+    warmupAttempt,
+    warmupMaxAttempts,
+    warmupMessage,
     transcript,
     advisoryCard,
     notice,
@@ -180,6 +195,7 @@ export function VoqalizeVoiceModal({ onClose }: VoqalizeVoiceModalProps): ReactE
   const hc = a11y.highContrast;
   const isActive =
     status === 'checking' ||
+    status === 'warming' ||
     status === 'connecting' ||
     status === 'connected' ||
     status === 'listening' ||
@@ -188,6 +204,10 @@ export function VoqalizeVoiceModal({ onClose }: VoqalizeVoiceModalProps): ReactE
   const statusText: Record<typeof status, string> = {
     idle: copy.statusIdle,
     checking: copy.statusChecking,
+    warming:
+      warmupAttempt > 0
+        ? `${copy.statusWarming} (${warmupAttempt}/${warmupMaxAttempts})`
+        : copy.statusWarming,
     connecting: copy.statusConnecting,
     connected: copy.statusListening,
     listening: copy.statusListening,
@@ -308,7 +328,7 @@ export function VoqalizeVoiceModal({ onClose }: VoqalizeVoiceModalProps): ReactE
             aria-live="polite"
             className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm font-semibold text-emerald-950"
           >
-            {status === 'checking' || status === 'connecting' ? (
+            {status === 'checking' || status === 'warming' || status === 'connecting' ? (
               <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
             ) : status === 'speaking' ? (
               <Volume2 className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
@@ -319,6 +339,14 @@ export function VoqalizeVoiceModal({ onClose }: VoqalizeVoiceModalProps): ReactE
             )}
             <span>{statusText[status]}</span>
           </div>
+
+          {/* Warm-up explanation while waking a sleeping free-tier voice brain */}
+          {status === 'warming' && (
+            <div className="space-y-1 rounded-xl border border-sky-200 bg-sky-50 p-3 text-xs text-sky-950">
+              <p className="font-bold">{warmupMessage || copy.statusWarming}</p>
+              <p>{copy.coldStartHint}</p>
+            </div>
+          )}
 
           {/* Error / Unavailable / Mic Denied Banner */}
           {(status === 'mic_denied' ||

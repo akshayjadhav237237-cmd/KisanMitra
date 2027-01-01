@@ -179,9 +179,96 @@ export function getVoqalizeConfig() {
   };
 }
 
+export function getBrainHealthUrl() {
+  const raw =
+    typeof process.env.VOQALIZE_BRAIN_HEALTH_URL === 'string'
+      ? process.env.VOQALIZE_BRAIN_HEALTH_URL.trim()
+      : '';
+  if (!raw) return '';
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return '';
+    return parsed.toString();
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Checks remote Python Cortex brain /health endpoint once on demand.
+ * Never runs background keep-alive pings to bypass free-tier sleep limits.
+ */
+export async function checkRemoteBrainHealth({ timeoutMs = 10_000 } = {}) {
+  const url = getBrainHealthUrl();
+  if (!url) {
+    return {
+      configured: false,
+      state: 'unmonitored',
+      cortexRunning: null,
+      mode: null,
+      latencyMs: null,
+      message: 'Remote brain health URL is not configured (VOQALIZE_BRAIN_HEALTH_URL unset).',
+    };
+  }
+
+  const startedAt = Date.now();
+  try {
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    const latencyMs = Date.now() - startedAt;
+
+    if (!response.ok) {
+      return {
+        configured: true,
+        state: 'warming',
+        cortexRunning: false,
+        mode: null,
+        latencyMs,
+        statusCode: response.status,
+        message: `Remote voice brain responded with HTTP ${response.status} (may still be waking up).`,
+      };
+    }
+
+    const body = await response.json().catch(() => ({}));
+    const cortexRunning = Boolean(body?.cortexRunning);
+    const mode = typeof body?.mode === 'string' ? body.mode : null;
+    const isInbound = mode === 'inbound';
+    const ready = Boolean(body?.ok) && (cortexRunning || isInbound);
+
+    return {
+      configured: true,
+      state: ready ? 'ready' : 'warming',
+      cortexRunning,
+      mode,
+      latencyMs,
+      cortexError: body?.cortexError ?? null,
+      message: ready
+        ? 'Remote voice brain is awake and connected to Voqalize Cortex.'
+        : 'Voice brain container is running and finishing its Cortex connection.',
+    };
+  } catch (err) {
+    const latencyMs = Date.now() - startedAt;
+    const isTimeout = err?.name === 'TimeoutError';
+    return {
+      configured: true,
+      state: isTimeout ? 'warming' : 'unreachable',
+      cortexRunning: false,
+      mode: null,
+      latencyMs,
+      message: isTimeout
+        ? 'Voice brain is still waking up from idle sleep (free tier cold start can take 30-60s).'
+        : 'Voice brain health endpoint could not be reached right now.',
+    };
+  }
+}
+
 export function getVoqalizePublicStatus() {
   const cfg = getVoqalizeConfig();
   const limits = getRateLimitConfig();
+  const brainHealthUrl = getBrainHealthUrl();
   return {
     configured: cfg.configured,
     hasSecretKey: cfg.secretKey.length > 0,
@@ -189,12 +276,17 @@ export function getVoqalizePublicStatus() {
     defaultVoice: cfg.defaultVoice,
     supportedLanguages: TARGET_LANGUAGES,
     mode: cfg.configured ? 'voqalize' : 'fallback',
+    brainHealthConfigured: Boolean(brainHealthUrl),
+    coldStartNote: brainHealthUrl
+      ? 'Free hosting sleeps after inactivity (~30-60s wake-up on demand); not always-on.'
+      : null,
     protection: {
       maxPerIpWindow: limits.maxPerIp,
       windowMinutes: Math.round(limits.windowMs / 60000),
       dailyCap: limits.dailyCap,
       recordingEnabled: false,
       scope: process.env.VERCEL ? 'per-instance-best-effort' : 'process-memory',
+      hardSpendCap: 'Prepaid free credits only (auto_topup disabled in Voqalize)',
     },
   };
 }

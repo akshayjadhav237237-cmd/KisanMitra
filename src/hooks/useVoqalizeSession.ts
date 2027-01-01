@@ -23,6 +23,7 @@ import type {
 export type VoqalizeSessionStatus =
   | 'idle'
   | 'checking'
+  | 'warming'
   | 'connecting'
   | 'connected'
   | 'listening'
@@ -32,6 +33,16 @@ export type VoqalizeSessionStatus =
   | 'not_configured'
   | 'unavailable'
   | 'error';
+
+const WARMUP_MAX_ATTEMPTS = 5;
+const WARMUP_RETRY_DELAY_MS = 10_000;
+
+interface BrainHealthResponse {
+  configured?: boolean;
+  state?: 'unmonitored' | 'ready' | 'warming' | 'unreachable';
+  cortexRunning?: boolean | null;
+  message?: string;
+}
 
 export interface VoqalizeTranscriptEntry {
   id: string;
@@ -134,6 +145,8 @@ export function useVoqalizeSession() {
   const [status, setStatus] = useState<VoqalizeSessionStatus>('idle');
   const [muted, setMuted] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [warmupAttempt, setWarmupAttempt] = useState(0);
+  const [warmupMessage, setWarmupMessage] = useState<string | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [transcript, setTranscript] = useState<VoqalizeTranscriptEntry[]>([]);
   const [advisoryCard, setAdvisoryCard] = useState<VoqalizeAdvisoryCardPayload | null>(null);
@@ -146,8 +159,12 @@ export function useVoqalizeSession() {
   const mediaManagerRef = useRef<VoqalizeMediaManager | null>(null);
   const stopHealthRef = useRef<(() => void) | null>(null);
   const seqRef = useRef(0);
+  const warmupCancelledRef = useRef(false);
 
   const cleanup = useCallback(async () => {
+    warmupCancelledRef.current = true;
+    setWarmupAttempt(0);
+    setWarmupMessage(null);
     if (stopHealthRef.current) {
       stopHealthRef.current();
       stopHealthRef.current = null;
@@ -228,6 +245,7 @@ export function useVoqalizeSession() {
       setFollowup(null);
       setMuted(false);
       setSessionId(null);
+      warmupCancelledRef.current = false;
       setStatus('checking');
 
       // Request microphone permission up front so denied permission produces a clear state.
@@ -252,6 +270,59 @@ export function useVoqalizeSession() {
         return;
       }
 
+      // On-demand health check & bounded wake-up for sleeping free-tier brain hosts.
+      // Never calls /api/voice/start until remote brain reports ready (saves credits).
+      try {
+        const healthRes = await fetch(apiUrl('/api/voice/brain-health'), { method: 'GET' });
+        const health = (await healthRes.json().catch(() => ({}))) as BrainHealthResponse;
+        if (health.configured && health.state !== 'ready') {
+          let woke = false;
+          for (let attempt = 1; attempt <= WARMUP_MAX_ATTEMPTS; attempt += 1) {
+            if (warmupCancelledRef.current) return;
+            setStatus('warming');
+            setWarmupAttempt(attempt);
+            setWarmupMessage(
+              health.message ||
+                'Waking up free-tier voice brain (may take 30-60s after idle sleep).',
+            );
+
+            try {
+              const wakeRes = await fetch(apiUrl('/api/voice/wake'), { method: 'POST' });
+              const wakeBody = (await wakeRes.json().catch(() => ({}))) as BrainHealthResponse;
+              if (wakeBody.state === 'ready') {
+                woke = true;
+                break;
+              }
+              if (wakeBody.message) {
+                setWarmupMessage(wakeBody.message);
+              }
+            } catch {
+              // Retry until bounded limit expires
+            }
+
+            if (attempt < WARMUP_MAX_ATTEMPTS) {
+              await new Promise<void>((resolve) => {
+                setTimeout(resolve, WARMUP_RETRY_DELAY_MS);
+              });
+            }
+          }
+
+          if (warmupCancelledRef.current) return;
+          setWarmupAttempt(0);
+          setWarmupMessage(null);
+          if (!woke) {
+            setStatus('unavailable');
+            setErrorMessage(
+              'The remote voice brain is still waking up or unavailable right now. Please try again in a moment, or continue with offline/text Q&A.',
+            );
+            return;
+          }
+        }
+      } catch {
+        // Proceed to /api/voice/start if health endpoint itself could not be polled
+      }
+
+      if (warmupCancelledRef.current) return;
       setStatus('connecting');
 
       let connectBody: VoqalizeConnectResponse;
@@ -462,6 +533,9 @@ export function useVoqalizeSession() {
     botReady,
     sessionId,
     errorMessage,
+    warmupAttempt,
+    warmupMaxAttempts: WARMUP_MAX_ATTEMPTS,
+    warmupMessage,
     transcript,
     advisoryCard,
     notice,

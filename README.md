@@ -241,6 +241,8 @@ Verified directly against `GET https://app.voqalize.com/api/v1/catalog.get` on J
 
 ### Public Deployment & Security
 - **Live Vercel URL:** https://kisanmitra-coral.vercel.app (frontend + same-origin Express API via Vercel Services; `VOQALIZE_SECRET_KEY`, `VOQALIZE_AGENT_ID`, and `VOQALIZE_VOICE` stored as encrypted Vercel Secrets)
+- **On-Demand Brain Warm-Up:** `GET /api/voice/brain-health` and `POST /api/voice/wake` (configured via optional `VOQALIZE_BRAIN_HEALTH_URL`, e.g., `https://kisanmitra-voice-brain.onrender.com/health`). When configured, the UI displays a localized warm-up indicator (`warming`, bounded 5 attempts × 10 s) and **never calls `/api/voice/start` until the remote brain reports `ready`**, avoiding wasted Voqalize credits on cold-start failures. No background keep-alive pings are used.
 - **Voqalize Playground (`test_url`):** https://app.voqalize.com/agents/06b37eb4-c947-71f3-8000-d015a9844d39/playground?o=06b37eb4-50fc-7544-8000-bbbc61cd689f
-- **Security tests:** `node --test server/tests/voqalizeService.test.js` (`5/5 passed` — per-IP limit, 24 h cap, origin check, secret hygiene/`503`, `413` payload cap)
-- **Live production checks:** `GET /api/voice/status` returns `protection` limits; cross-origin `POST /api/voice/start` from `https://evil.example.com` returns HTTP `403`.
+- **Account-Wide Free-Credit Protection:** Prepaid free credits only (`1,989` credits remaining as of Jan 2, 2027, `auto_topup: false`, `can_top_up: false`, expires `2027-07-01`) plus per-IP/daily limits in Express.
+- **Security tests:** `node --test server/tests/voqalizeService.test.js` (`6/6 passed` — per-IP limit, 24 h cap, origin check, secret hygiene/`503`, `413` payload cap, unmonitored brain health)
+- **Live production checks:** `GET /api/voice/status` returns active `protection` config and `hardSpendCap`; cross-origin `POST /api/voice/start` from `https://evil.example.com` returns HTTP `403`.
